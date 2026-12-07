@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Melos186/sec-edgar-filings-mcp",
+  "title": "DocForge SEC EDGAR Financials & Form 4 MCP",
+  "description": "US SEC EDGAR XBRL financials (10-K/10-Q), 8-K/Form D filings & parsed Form 4 insider trades.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/docforge1/sec-edgar-filings-mcp",
+  "repository": {
+    "url": "https://github.com/Melos186/docforge-ai-workflows",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=docforge1/sec-edgar-filings-mcp"
+    }
+  ]
+}

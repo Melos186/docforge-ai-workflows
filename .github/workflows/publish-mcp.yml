@@ -1,0 +1,69 @@
+name: Publish to Official MCP Registry
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "server.json"
+      - "registry/*.server.json"
+      - ".github/workflows/publish-mcp.yml"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.23
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          chmod +x ./mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Validate all server.json manifests
+        run: |
+          set -euo pipefail
+          for f in server.json registry/sec-edgar.server.json registry/clinicaltrials-openfda.server.json; do
+            echo "Validating $f ..."
+            ./mcp-publisher validate "$f"
+          done
+
+      - name: Authenticate via GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish servers to Official MCP Registry
+        run: |
+          set -euo pipefail
+          for f in server.json registry/sec-edgar.server.json registry/clinicaltrials-openfda.server.json; do
+            echo "Publishing $f ..."
+            if out=$(./mcp-publisher publish "$f" 2>&1); then
+              echo "$out"
+            elif echo "$out" | grep -qiE "already exists|duplicate|conflict"; then
+              echo "Already published (unchanged version) for $f — skipping."
+            else
+              echo "$out"
+              exit 1
+            fi
+          done

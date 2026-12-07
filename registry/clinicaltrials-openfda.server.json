@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Melos186/clinicaltrials-openfda-mcp",
+  "title": "DocForge ClinicalTrials.gov & openFDA MCP",
+  "description": "ClinicalTrials.gov v2 studies & openFDA drug recalls, 510(k) devices, approvals & FAERS.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/docforge1/clinicaltrials-openfda-mcp",
+  "repository": {
+    "url": "https://github.com/Melos186/docforge-ai-workflows",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=docforge1/clinicaltrials-openfda-mcp"
+    }
+  ]
+}
