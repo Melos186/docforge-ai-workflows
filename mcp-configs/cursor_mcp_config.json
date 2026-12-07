@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "docforge-sec-fda-suite": {
+      "url": "https://mcp.apify.com?tools=docforge1/sec-edgar-filings-mcp,docforge1/clinicaltrials-openfda-mcp,docforge1/document-table-markdown-extractor,docforge1/seo-geo-ai-readiness-auditor,docforge1/domain-intelligence-techstack-api,docforge1/rss-sitemap-markdown-monitor"
+    }
+  }
+}

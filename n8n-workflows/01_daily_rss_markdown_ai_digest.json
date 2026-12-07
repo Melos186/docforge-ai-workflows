@@ -1,0 +1,132 @@
+{
+  "name": "DocForge 01 - Daily RSS & Sitemap Full-Text Markdown AI Digest",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/docforge1~rss-sitemap-markdown-monitor/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"feedUrls\": [\n    \"https://blog.apify.com/rss/\",\n    \"https://simonwillison.net/atom/everything/\"\n  ],\n  \"maxItemsPerFeed\": 10,\n  \"publishedAfter\": \"24h\",\n  \"extractFullArticle\": true,\n  \"autoDiscoverFeeds\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000002",
+      "name": "Fetch New Articles as Markdown (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Filter only successfully extracted articles and prepare an LLM/Slack-ready digest\nconst items = $input.all().map(i => i.json).filter(i => i.status === 'ok' && i.articleUrl);\nif (items.length === 0) {\n  return [];\n}\n\nconst bullets = items.map((art, idx) => {\n  const words = art.wordCount || 0;\n  const tokens = art.estimatedTokens || 0;\n  const preview = (art.summary || '').slice(0, 220);\n  return `${idx + 1}. *${art.title || 'Untitled'}* (${words} words / ~${tokens} tok)\\n   ${art.articleUrl}\\n   > ${preview}`;\n});\n\nreturn [\n  {\n    json: {\n      articleCount: items.length,\n      digestText: `Daily AI & Tech Feed Digest (${items.length} new article(s)):\\n\\n` + bullets.join('\\n\\n'),\n      articles: items.map(a => ({\n        title: a.title,\n        url: a.articleUrl,\n        publishedAt: a.publishedAt,\n        wordCount: a.wordCount,\n        estimatedTokens: a.estimatedTokens,\n        markdown: a.markdown\n      }))\n    }\n  }\n];"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000003",
+      "name": "Format Markdown Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.digestText }) }}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000004",
+      "name": "Post Digest to Slack / Discord Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch New Articles as Markdown (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch New Articles as Markdown (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Format Markdown Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Markdown Digest": {
+      "main": [
+        [
+          {
+            "node": "Post Digest to Slack / Discord Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

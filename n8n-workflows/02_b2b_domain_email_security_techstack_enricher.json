@@ -1,0 +1,118 @@
+{
+  "name": "DocForge 02 - B2B Domain Intelligence, DMARC Security & Tech Stack Enricher",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b2c3d4e5-0002-4000-8000-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Replace with Google Sheets / HubSpot / Airtable input in production\nreturn [\n  {\n    json: {\n      domains: [\n        'apify.com',\n        'stripe.com',\n        'shopify.com'\n      ]\n    }\n  }\n];"
+      },
+      "id": "b2c3d4e5-0002-4000-8000-000000000002",
+      "name": "Prepare Prospect Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/docforge1~domain-intelligence-techstack-api/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $json.domains, checkRdap: true, checkDnsEmail: true, checkSsl: true, checkTechStack: true, discoverImpressum: true, includeMarkdownSummary: true }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "b2c3d4e5-0002-4000-8000-000000000003",
+      "name": "Enrich Domains (Apify DocForge)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Flatten enriched records for CRM / Google Sheets & flag weak DMARC prospects\nreturn $input.all()\n  .map(i => i.json)\n  .filter(d => d.status === 'ok')\n  .map(d => {\n    const techNames = (d.technologies || []).map(t => t.name);\n    const weakEmailSec = ['D', 'F', 'C'].includes(d.emailSecurityGrade);\n    return {\n      json: {\n        domain: d.domain,\n        httpStatus: d.httpStatus,\n        domainAgeYears: d.domainAgeYears,\n        registrar: d.rdap?.registrar || null,\n        emailProvider: d.emailProvider,\n        emailSecurityGrade: d.emailSecurityGrade,\n        needsEmailSecurityFix: weakEmailSec,\n        daysUntilSslExpiry: d.daysUntilSslExpiry,\n        techStack: techNames.join(', '),\n        publicEmails: (d.contacts?.emails || []).join(', '),\n        linkedinUrl: d.contacts?.socialLinks?.linkedin || null,\n        markdownSummary: d.markdownSummary\n      }\n    };\n  });"
+      },
+      "id": "b2c3d4e5-0002-4000-8000-000000000004",
+      "name": "Flatten for CRM & Flag Weak DMARC",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Prepare Prospect Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Prospect Domains": {
+      "main": [
+        [
+          {
+            "node": "Enrich Domains (Apify DocForge)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Domains (Apify DocForge)": {
+      "main": [
+        [
+          {
+            "node": "Flatten for CRM & Flag Weak DMARC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

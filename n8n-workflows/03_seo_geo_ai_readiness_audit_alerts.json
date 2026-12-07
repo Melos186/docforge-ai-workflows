@@ -1,0 +1,132 @@
+{
+  "name": "DocForge 03 - Weekly SEO & GEO/AEO AI Search Readiness Auditor",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "c3d4e5f6-0003-4000-8000-000000000001",
+      "name": "Weekly Audit Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/docforge1~seo-geo-ai-readiness-auditor/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"urls\": [\n    \"https://apify.com\",\n    \"https://docs.apify.com\"\n  ],\n  \"maxPagesPerSite\": 1,\n  \"checkBrokenLinks\": false,\n  \"includeMarkdownReport\": true\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "c3d4e5f6-0003-4000-8000-000000000002",
+      "name": "Run SEO & GEO/AEO Audit (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build an alert summary for pages scoring under 85 on Overall or GEO/AI Readiness\nconst alerts = [];\nfor (const item of $input.all()) {\n  const r = item.json;\n  if (r.status !== 'ok') continue;\n  const overall = r.overallScore ?? 0;\n  const geo = r.geoScore ?? 0;\n  const seo = r.seoScore ?? 0;\n  if (overall < 85 || geo < 85) {\n    const issues = (r.issues || []).slice(0, 5).map(i => `- [${i.severity || 'warn'}] ${i.message || i}`).join('\\n');\n    alerts.push({\n      json: {\n        url: r.url,\n        grade: r.grade,\n        overallScore: overall,\n        seoScore: seo,\n        geoScore: geo,\n        hasLlmsTxt: r.hasLlmsTxt,\n        aiBotsAllowed: `${r.aiBotsAllowedCount ?? 0}/${r.aiBotsTotalChecked ?? 0}`,\n        alertText: `SEO/GEO Alert for ${r.url} (Grade ${r.grade || 'N/A'})\\nOverall: ${overall}/100 | SEO: ${seo}/100 | GEO/AI: ${geo}/100 | llms.txt: ${r.hasLlmsTxt ? 'Yes' : 'Missing'}\\nAI Bots Allowed: ${r.aiBotsAllowedCount ?? 0}/${r.aiBotsTotalChecked ?? 0}\\nTop findings:\\n${issues || '- Review markdownReport for details'}`\n      }\n    });\n  }\n}\nreturn alerts;"
+      },
+      "id": "c3d4e5f6-0003-4000-8000-000000000003",
+      "name": "Filter Low-Score Pages (< 85)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.alertText }) }}",
+        "options": {}
+      },
+      "id": "c3d4e5f6-0003-4000-8000-000000000004",
+      "name": "Send Alert to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Audit Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run SEO & GEO/AEO Audit (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run SEO & GEO/AEO Audit (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Filter Low-Score Pages (< 85)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Low-Score Pages (< 85)": {
+      "main": [
+        [
+          {
+            "node": "Send Alert to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
