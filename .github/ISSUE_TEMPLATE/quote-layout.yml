@@ -1,0 +1,33 @@
+name: Suggest a supplier quote layout
+description: Describe a table structure or a missing check using fictional data.
+title: "[Quote layout] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public discussion. Use invented labels and numbers only. Do not attach files or include real quotes, supplier names, personal details, document URLs or credentials.
+  - type: input
+    id: columns
+    attributes:
+      label: What are the column headings in order?
+      placeholder: "Line | Item code | Pack size | Units | Price per pack | Amount"
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What would you like to catch before approving a quote?
+      description: Describe one rule and the expected result. A made-up row is enough.
+      placeholder: "For 24 units sold in packs of 12 at $18 per pack, I would expect $36."
+    validations:
+      required: true
+  - type: dropdown
+    id: use
+    attributes:
+      label: How often do you see this layout?
+      options:
+        - One time
+        - Every few months
+        - Monthly
+        - Weekly or more often
+        - Just exploring

@@ -1,0 +1,176 @@
+{
+  "quotes": [
+    {
+      "source": "supplier-quote.pdf",
+      "expectedPages": 2,
+      "expectedLines": 16,
+      "expectedTotal": "3833.45",
+      "document": {
+        "fileType": "pdf",
+        "pageCount": 2,
+        "extractedPageCount": 2,
+        "isScannedSuspected": false,
+        "tableCount": 2,
+        "status": "ok",
+        "tables": [
+          {
+            "page": 1,
+            "tableIndex": 1,
+            "matrix": [
+              [
+                "Line",
+                "SKU",
+                "Description",
+                "Qty",
+                "Unit USD",
+                "Total USD"
+              ],
+              [
+                "1",
+                "00107",
+                "Cable tray, 40 cm",
+                "8",
+                "14.25",
+                "114.00"
+              ],
+              [
+                "2",
+                "00116",
+                "Desk clamp, matte black",
+                "16",
+                "9.75",
+                "156.00"
+              ],
+              [
+                "3",
+                "00218",
+                "Felt desk mat, charcoal",
+                "12",
+                "18.75",
+                "225.00"
+              ],
+              [
+                "4",
+                "00246",
+                "Dual monitor stand",
+                "4",
+                "119.50",
+                "478.00"
+              ],
+              [
+                "5",
+                "00301",
+                "USB-C cable, 2 m",
+                "24",
+                "8.25",
+                "198.00"
+              ],
+              [
+                "6",
+                "00322",
+                "Laptop riser, aluminium",
+                "8",
+                "44.50",
+                "356.00"
+              ],
+              [
+                "7",
+                "00438",
+                "Cable ties, pack of 20",
+                "6",
+                "6.95",
+                "41.70"
+              ],
+              [
+                "8",
+                "00451",
+                "Task lamp, warm white",
+                "10",
+                "33.75",
+                "337.50"
+              ]
+            ]
+          },
+          {
+            "page": 2,
+            "tableIndex": 2,
+            "matrix": [
+              [
+                "Line",
+                "SKU",
+                "Description",
+                "Qty",
+                "Unit USD",
+                "Total USD"
+              ],
+              [
+                "9",
+                "00512",
+                "Chair mat, low pile",
+                "6",
+                "52.50",
+                "315.00"
+              ],
+              [
+                "10",
+                "00525",
+                "Acoustic divider, 60 cm",
+                "4",
+                "68.00",
+                "272.00"
+              ],
+              [
+                "11",
+                "00618",
+                "Mobile pedestal, two drawers",
+                "3",
+                "139.50",
+                "418.50"
+              ],
+              [
+                "12",
+                "00637",
+                "Power strip, six outlets",
+                "12",
+                "27.95",
+                "335.40"
+              ],
+              [
+                "13",
+                "00704",
+                "Adjustable footrest",
+                "12",
+                "18.50",
+                "231.00"
+              ],
+              [
+                "14",
+                "00726",
+                "Wall rail, 90 cm",
+                "8",
+                "22.50",
+                "180.00"
+              ],
+              [
+                "15",
+                "00843",
+                "Storage bin, small",
+                "18",
+                "7.25",
+                "130.50"
+              ],
+              [
+                "16",
+                "00905",
+                "Label holders, set of 10",
+                "5",
+                "8.97",
+                "44.85"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
