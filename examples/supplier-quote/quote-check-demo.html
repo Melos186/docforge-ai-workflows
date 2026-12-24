@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>DocForge · 报价核对</title>
+<style>:root{color-scheme:light;--paper:#f6f7f3;--ink:#19342f;--muted:#536b65;--accent:#076954;--green:#10473f;--mint:#dff2ea;--edge:#d8e2dc;--copper:#9b430b;--cream:#ffefd9;--num:"Segoe UI Variable", "Segoe UI",Arial,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+html{min-height:100%}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--num);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.defs{position:absolute;left:0;top:0}.ic{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.wrap{width:min(1112px,calc(100% - 72px));margin-inline:auto}
+h1,h2,p,b{margin:0}h1,h2{line-height:1.3;letter-spacing:-.025em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;font-weight:600;white-space:nowrap;line-height:1.4;border-radius:9px;transition:background .14s,color .14s}
+button:disabled{opacity:.48;cursor:default}
+input,select,textarea{min-width:0;background:#fff;border:1px solid var(--edge);border-radius:8px}
+textarea{resize:vertical}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #278d81;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+.mast,.logo,.tools,.privacy,.toolbar,.switch,.actions,.btn,.reportHead,.tableTools,.search,.reportFoot,.actionRow,.dialogHead,.dialogFoot,#pages,.flow,.currency,.columnHint,.overline,.explanation,.math{display:flex;align-items:center}
+.mast,.toolbar,.reportHead,.reportFoot,.actionRow,.dialogHead,.dialogFoot,.flow{justify-content:space-between;gap:14px}
+.mast{height:70px}
+.logo{gap:10px}.logo b{font-size:22px;letter-spacing:-.05em}.logo span{border-left:1px solid #cddbd4;margin-left:5px;padding-left:16px;font-size:16px;line-height:1.2;color:#476259;font-weight:500}
+.tools{gap:24px}.privacy{font-size:13px;color:var(--muted);gap:7px}.privacy .ic{width:15px;height:15px;color:var(--accent)}
+.btn,.outline{padding:10px 16px;min-height:42px;font-size:14px;justify-content:center;gap:8px;border:1px solid transparent}.outline{background:#fff;color:var(--green);border-color:#cbdad2}.outline:hover:not(:disabled){background:#eff7f2;border-color:#b6ccbf}
+.primary{background:var(--accent);color:#fff}.primary:hover{background:#114e40}
+.compact{padding:6px 12px;min-height:34px;font-size:13px}
+.toolbar{margin:25px 0 18px}.actions{gap:17px}
+.switch{background:#e6ece6;padding:4px;border-radius:11px;gap:3px}
+.switch button{font-size:14px;padding:8px 20px;color:var(--muted);font-weight:500;border-radius:8px}
+.switch button:hover{color:#123b32}
+.switch button[aria-pressed="true"]{color:#164539;font-weight:650;background:#fff;box-shadow:0 1px 4px #142e241a}
+.link{color:var(--accent);font-weight:550;font-size:14px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.link:hover{color:#10473f}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(308px,33.5%);align-items:center;gap:32px;padding:30px 36px;border-radius:18px;background:#103f38;color:#fff}
+.overline{gap:9px;color:#dcece5;font-size:13px}
+#origin{display:inline-block;color:#ccf1ad;background:#27594a;letter-spacing:.025em;border-radius:5px;padding:3px 9px;font-weight:600}
+#unit{color:#d2e4df;font-weight:500}
+h1{font-size:clamp(26px,3vw,36px);font-weight:650;margin:13px 0 8px}
+html[lang=en] h1{font-size:clamp(24px,2.8vw,34px)}
+#summary{color:#daeee7;max-width:610px;line-height:1.7;font-size:15px}
+.ledger{border-left:1px solid #477067;padding-left:29px}
+.ledger>div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;color:#d1e5de}
+.ledger>div+div{margin-top:10px}
+.ledger span{font-size:14px;line-height:1.4}
+.ledger strong{font-weight:550;font-size:23px;line-height:1.2;color:#fff;letter-spacing:-.025em}
+.ledger .balance{padding-top:11px;border-top:1px solid #477067}
+.ledger .balance strong{color:#caf5a5;font-size:25px}
+.ledger .balance strong.warn{color:#ffca8c}
+.note{color:var(--muted);font-size:13px;margin:12px 1px 17px;line-height:1.55;overflow-wrap:anywhere}
+.alertnote{background:#fff0d8;padding:10px 13px;border-radius:7px;color:#82420f}
+#summary,.math .locator,#scope{overflow-wrap:anywhere}
+.report{background:#fff;border:1px solid var(--edge);border-radius:16px;box-shadow:0 3px 12px #16392903;overflow:hidden}
+.reportHead{padding:15px 20px}
+.mini{padding:0;background:transparent;gap:8px}
+.mini button{font-size:14px;padding:8px 13px;font-weight:600}
+.mini button[aria-pressed="true"]{background:var(--mint);color:#075b46;box-shadow:none}
+.tableTools{gap:10px}
+.search{gap:8px;padding:0 10px;border-radius:9px;background:#fbfcfa;border:1px solid var(--edge);color:var(--muted)}
+.search input{width:154px;min-height:38px;font-size:14px;background:transparent;border:0;color:var(--ink);border-radius:0;padding:0}
+.search:focus-within{outline:2px solid #258474;outline-offset:1px}.search input:focus-visible{outline:none}
+.tableTools .btn{min-height:40px;padding:8px 14px}
+.list{width:100%;overflow:auto}
+table{width:100%;border-spacing:0;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{padding:15px 11px;border-block:1px solid #e5ece7;vertical-align:middle}
+th{font-size:13px;color:var(--muted);background:#f3f6f3;padding-block:10px;font-weight:500;white-space:nowrap}
+th:first-child,td:first-child{padding-left:24px;text-align:left}
+th:last-child,td:last-child{padding-right:24px;text-align:left}
+th:first-child{width:24%}th:last-child{width:18%}
+td.val{font-size:14px;white-space:nowrap}td.val b{font-weight:600}
+tbody tr.data{cursor:pointer}
+tr.data:hover{background:#f6faf8}
+tr.data.opened{background:#f2f8f5}
+tr.data.opened.alert{background:#fff8ee}
+.data.opened td{border-bottom:0;padding-bottom:11px}
+td.item{max-width:238px}
+.toggle{display:grid;gap:1px 10px;align-items:center;grid-template-columns:14px 1fr;white-space:normal;text-align:left;min-width:74px;max-width:100%}
+.toggle:before{display:block;content:"";width:6px;height:6px;margin-left:1px;border-right:1.8px solid #4d6e63;border-bottom:1.8px solid #4d6e63;transform:rotate(-45deg);grid-row:1/3}
+.toggle[aria-expanded="true"]:before{transform:rotate(45deg)}
+.toggle strong{color:#0b5746;font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.toggle small{font-weight:400;color:#506760;font-size:13px;min-width:0;overflow-wrap:anywhere;white-space:normal}
+.was{color:#657973;font-weight:400;font-size:13px}
+.arr{color:#71837b;margin:0 5px;font-size:14px}
+.delta{font-weight:650}.rise{color:#a44507}.fall{color:#006958}.neutral{color:#62756e;font-weight:450}
+.tag{display:inline-block;padding:3px 8px;border-radius:6px;background:#edf2ee;color:#45635a;font-size:12.5px;font-weight:550;line-height:1.55;overflow-wrap:anywhere}
+.tag.warn{color:#894006;background:#ffe5c1}.tag.change{color:#165d4e;background:#e2f3ec}
+.tag.same{font-weight:450;background:transparent;padding-left:0}
+tr.detail td{padding:0 24px 16px 47px;border-top:0;background:#f2f8f5;text-align:left}
+tr.detail.alert td{background:#fff8ee}
+.explanation{align-items:flex-start;flex-direction:column;gap:7px;font-size:13px;color:#425d54}
+.math{gap:7px 15px;flex-wrap:wrap}
+.math .locator{font-weight:600;color:#24483d;overflow-wrap:anywhere}
+.math .identity{font-size:14px;font-weight:600;color:#124a3e;letter-spacing:.005em}
+.math .review{color:#8b3f07;font-weight:600}
+.explanation .extra{color:var(--muted);overflow-wrap:anywhere;max-width:100%}
+#empty{text-align:center;color:var(--muted);padding:35px 20px;border-bottom:1px solid var(--edge)}
+.reportFoot{padding:12px 22px;color:var(--muted);font-size:13px}
+#pages{flex:none;gap:10px}#pageNo{white-space:nowrap;font-size:13px}
+.actionRow{margin:17px 0 12px;padding:18px 22px;gap:20px;border-radius:14px;background:#e7efe7}
+.actionRow h2{font-size:17px;line-height:1.4}
+.actionRow p{color:#4c665c;margin-top:3px;font-size:13px}
+.actionRow .btn{background:transparent;border:1px solid #98b4a5}
+.status:not(:empty){padding:12px 4px 0;color:#65411a;font-size:14px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 10px;padding:2px 2px 27px;font-size:12.5px;color:var(--muted)}
+dialog{background:white;border:0;border-radius:17px;box-shadow:0 30px 110px #05161338;color:var(--ink);padding:0;width:min(890px,calc(100% - 32px));max-height:92dvh}
+dialog::backdrop{background:#0a2d27a1}
+.dialogHead{border-bottom:1px solid var(--edge);padding:18px 25px}
+.dialogHead h2{font-size:22px}.dismiss{width:34px;height:34px;color:#45605a}.dismiss:hover{background:var(--paper)}
+.dialogContents{padding:20px 26px 25px}
+.dialogContents>p{color:#465d54;font-size:14px}
+.flow{margin:14px 0;flex-wrap:wrap}
+.columnHint{border-radius:7px;overflow:hidden;gap:1px;background:#ceded2;border:1px solid #ceded2}
+.columnHint b{font-weight:500;font-size:13px;padding:6px 16px;background:#eef5ef;color:#1b5544}
+.currency{gap:8px;font-size:14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.duo.one{grid-template-columns:1fr}
+.entry{display:grid;min-width:0;gap:7px}
+.entry>label{font-weight:650}
+.entry textarea{border:1px solid #b3cabe;background:#fcfdfc;min-height:122px;height:160px;width:100%;padding:11px 10px;font:13px/1.65 Consolas,"Microsoft YaHei",monospace;tab-size:10}
+#editDialog.single{max-width:645px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.checks label,.stack{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#49635a}
+.checks input,select,.stack textarea{padding:8px 10px;font-size:14px;color:var(--ink)}
+#expectedHelp{margin-top:13px;font-size:13px;color:var(--muted)}
+.inputError{font-size:14px;color:#8d3607;background:#fff0df;border-radius:8px;margin-top:10px;padding:10px 13px;overflow-wrap:anywhere}
+.dialogFoot{border-top:1px solid var(--edge);padding-top:16px;margin-top:18px;flex-wrap:wrap}.dialogFoot .actions{gap:9px}
+#briefDialog{max-width:520px}.stack{margin-top:13px}.stack textarea{width:100%;height:auto;background:#f5f9f6;resize:none;line-height:1.6}
+#copyStatus{color:var(--muted);font-size:13px}#briefDialog .dialogFoot{gap:10px}
+@media (min-width:941px){.hero{min-height:193px}}
+@media (max-width:1000px){
+.wrap{width:calc(100% - 44px)}.hero{padding:24px;gap:20px;grid-template-columns:1fr minmax(262px,36%)}.ledger{padding-left:20px}.ledger strong{font-size:20px}.ledger .balance strong{font-size:22px}
+td,th{padding-inline:7px}td:first-child,th:first-child{padding-left:15px}td:last-child,th:last-child{padding-right:15px}
+td.item{max-width:183px}.arr{margin-inline:3px}.toggle{column-gap:5px}.hero h1{font-size:28px}
+}
+@media (max-width:840px){
+.tableTools .search input{width:122px}.reportHead{padding:12px;gap:10px}
+.reportFoot{flex-wrap:wrap;gap:8px;padding:12px 16px}.was{display:block}.arr{display:none}
+}
+@media (max-width:745px){
+.wrap{width:calc(100% - 32px)}.mast{height:60px}.tools{gap:10px}.privacy{font-size:12px}.privacy .ic{display:none}
+.logo{gap:7px}.logo b{font-size:20px}.logo span{display:none}.logo svg{width:30px;height:30px}
+.toolbar{margin:17px 0 13px;flex-wrap:wrap;gap:10px}.hero{display:block;padding:22px;border-radius:15px}.hero h1,html[lang=en] .hero h1{font-size:26px;margin-block:12px 7px}#summary{font-size:14px}
+.ledger{padding:14px 0 0;margin-top:17px;border-left:none;border-top:1px solid #477067;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.ledger>div{display:block}.ledger>div+div{margin-top:0}.ledger span{font-size:12px}.ledger strong,.ledger .balance strong{font-size:18px;display:block;margin-top:3px}
+.ledger .balance{border:0;padding:0}.note{margin:10px 1px 13px}
+.switch button{padding:8px 12px;font-size:14px}.toolbar .actions{gap:10px}.btn{padding:10px 12px}
+.reportHead{align-items:stretch;flex-wrap:wrap}.mini button{padding:8px 10px}
+.tableTools{justify-content:space-between;flex:1 0 100%}.tableTools .search{flex:1;min-width:0}.tableTools .search input{width:100%;min-width:0}
+table,tbody,tr.data,tr.detail,tr.detail td{display:block}thead{display:none}
+tr.data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;padding:13px 15px;gap:10px;border-top:1px solid var(--edge)}
+tr.data td,tr.data.opened td{border:0;margin:0;padding:0;text-align:left;display:block;max-width:none;min-width:0}
+tr.data .item{grid-column:1/3;grid-row:1}.data td:last-child{grid-column:3/4;grid-row:1;justify-self:end;text-align:right}
+.toggle small{font-size:13px}.toggle{column-gap:7px}.data td.val{white-space:normal;overflow-wrap:anywhere;font-size:14px}
+.data td.val::before{display:block;font-size:12px;font-weight:400;content:attr(data-title);color:var(--muted);margin-bottom:2px}
+.data td.val .was,.data td.val .arr{display:inline}
+tr.data.pair .v0{grid-column:1}.data.pair .v1{grid-column:2/4}.data.pair .v2{grid-column:1/3}.data.pair .v3{grid-column:3/4;justify-self:end;text-align:right}
+.data.single .v0{grid-column:1}.data.single .v1{grid-column:2/4}.data.single .v4{text-align:right}
+tr.detail td{padding:3px 15px 14px;border:0}
+.math{display:block;line-height:1.5}.math>span{display:block;margin-top:3px}.math .identity{font-size:14px}
+.reportFoot{border-top:1px solid var(--edge)}.actionRow{padding:17px;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.duo{display:flex;flex-direction:column;gap:16px}
+.entry textarea{height:110px;min-height:90px}
+.dialogHead{padding:13px 16px}.dialogHead h2{font-size:19px}
+.dialogContents{padding:15px 16px 18px}.columnHint b{font-size:12px;padding:6px 9px}
+.flow{gap:10px}.dialogFoot{gap:11px}
+}
+@media (max-width:470px){
+.wrap{width:calc(100% - 24px)}.tools .privacy{display:none}.mast{height:56px}.logo span{display:none}
+.toolbar .switch{flex:auto}.toolbar .switch button{flex:1;padding:9px 6px;font-size:13px}
+.toolbar{gap:8px}.toolbar .actions .btn{padding:10px;font-size:13px}.actions .btn .ic{display:none}
+html[lang=en] .toolbar .actions,.toolbar .actions:has(#reset:not([hidden])){justify-content:space-between;flex:auto}
+html[lang=en] .toolbar #start{flex:auto}
+.hero{padding:19px 16px}.hero h1,html[lang=en] .hero h1{font-size:23px}
+.ledger{gap:10px 7px}.ledger strong,.ledger .balance strong{font-size:16px}.ledger span{font-size:12px}
+.ledger>div{max-width:100%;overflow-wrap:anywhere}
+.note{font-size:12.5px}.tag{padding:3px 6px;font-size:12px}.btn{padding-inline:10px}
+dialog{width:calc(100% - 18px)}.dialogFoot .actions{margin-left:auto}.dialogHead{padding-block:10px}
+#pages{width:100%;justify-content:space-between}
+}
+.tag{text-wrap:balance}
+@media(max-width:359px){.tableTools .btn{gap:6px;padding-inline:9px}.tableTools .btn .ic{display:none}.search{padding-inline:7px;gap:5px}.search .ic{display:none}.mini button{padding:8px;font-size:13px}}
+@media (pointer:coarse){button,.mini button,.actions .btn,.compact,.tableTools .btn,.toggle,.toolbar .switch button{min-height:44px}input,select,.entry textarea,.search input,.stack textarea,.checks input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-paste" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 12h6m-6 4h4"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+</defs></svg>
+<header>
+<div class="wrap mast">
+<div class="logo"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#10473f"/><path d="M9 8h9a10 10 0 1 1 0 20H9V8Z" fill="none" stroke="#c3f393" stroke-width="3.5"/><path d="m11 17 5 5 8-9" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg><b>DocForge</b><span data-i="brand">报价核对</span></div>
+<div class="tools"><span class="privacy"><svg class="ic"><use href="#i-lock"/></svg><span data-i="privacy">本机计算 · 数据不上传</span></span><button id="language" class="outline compact" type="button">English</button></div>
+</div>
+</header>
+<noscript>请在启用 JavaScript 的浏览器中打开。Open this file with JavaScript enabled.</noscript>
+<main class="wrap">
+<div class="toolbar">
+<div class="switch" role="group" aria-label="Mode">
+<button id="pickPair" aria-pressed="true" data-i="pair">两版对照</button>
+<button id="pickSingle" aria-pressed="false" data-i="single">单表复算</button>
+</div>
+<div class="actions">
+<button class="link" id="reset" hidden data-i="clear">清除并恢复样例</button>
+<button class="btn primary" id="start"><svg class="ic"><use href="#i-paste"/></svg><span data-i="paste">粘贴 Excel 数据</span></button>
+</div>
+</div>
+<section class="hero" aria-labelledby="headline">
+<div class="intro">
+<div class="overline"><span id="origin"></span><span id="unit"></span></div>
+<h1 id="headline"></h1>
+<p id="summary"></p>
+</div>
+<div class="ledger">
+<div><span id="labelA"></span><strong id="amountA"></strong></div>
+<div><span id="labelB"></span><strong id="amountB"></strong></div>
+<div class="balance"><span id="labelD"></span><strong id="amountD"></strong></div>
+</div>
+</section>
+<p class="note" id="controlsNote"></p>
+<section class="report" id="report" aria-label="Results">
+<div class="reportHead">
+<div class="switch mini" role="group" aria-label="Filter">
+<button id="attention" aria-pressed="true"></button>
+<button id="all" aria-pressed="false"></button>
+</div>
+<div class="tableTools">
+<label class="search"><svg class="ic"><use href="#i-find"/></svg><input id="query" type="search" autocomplete="off" spellcheck="false" maxlength="130"></label>
+<button class="btn outline" id="export"><svg class="ic"><use href="#i-down"/></svg><span data-i="export">导出 Excel</span></button>
+</div>
+</div>
+<div class="list" id="list">
+<table><thead id="columns"></thead><tbody id="rows"></tbody></table>
+<p id="empty" hidden></p>
+</div>
+<div class="reportFoot"><p id="legend"></p><div id="pages" hidden><button class="compact outline" id="prev" data-i="prev">上一页</button><small id="pageNo"></small><button class="compact outline" id="next" data-i="next">下一页</button></div></div>
+</section>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<section class="actionRow">
+<div><h2 data-i="need">想核对一批报价单？</h2><p data-i="brief">生成一段需求说明，交给发来样例的人。说明不含表格内容。</p></div>
+<button class="btn outline" id="want"><span data-i="make">整理试单需求</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+</section>
+<footer><p id="scope"></p><p data-i="limits"></p></footer>
+</main>
+<dialog id="editDialog" aria-labelledby="editTitle">
+<form id="edit" autocomplete="off">
+<div class="dialogHead"><h2 id="editTitle"></h2><button type="button" class="dismiss" id="cancelX" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+<div class="dialogContents">
+<p id="how"></p>
+<div class="flow"><div class="columnHint" id="formatHint"></div>
+<label class="currency"><span data-i="currency">币种</span><select id="currency" autocomplete="off"><option value="CNY">CNY · ¥</option><option value="USD">USD · $</option></select></label></div>
+<div class="duo" id="duo">
+<div class="entry" id="blockA"><label for="inputA" id="labelInputA"></label><textarea id="inputA" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" dir="ltr"></textarea>
+<div class="checks"><label><span data-i="expected">原表商品行数</span><input type="text" autocomplete="off" inputmode="numeric" id="nA"></label><label><span data-i="subtotal">原表小计</span><input type="text" inputmode="decimal" autocomplete="off" id="sA"></label></div>
+</div>
+<div class="entry" id="blockB"><label for="inputB" id="labelInputB"></label><textarea id="inputB" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" dir="ltr"></textarea>
+<div class="checks"><label><span data-i="expected">原表商品行数</span><input type="text" autocomplete="off" inputmode="numeric" id="nB"></label><label><span data-i="subtotal">原表小计</span><input type="text" inputmode="decimal" autocomplete="off" id="sB"></label></div>
+</div>
+</div>
+<p class="subtle" id="expectedHelp"></p>
+<div class="inputError" id="inputError" role="alert" hidden></div>
+<div class="dialogFoot">
+<button id="fill" type="button" class="link" data-i="fill">填入练习数据</button>
+<div class="actions"><button type="button" class="btn outline" id="cancel" data-i="cancel">取消</button><button class="btn primary" id="run" type="submit" data-i="run">开始核对</button></div>
+</div>
+</div>
+</form>
+</dialog>
+<dialog id="briefDialog" aria-labelledby="briefTitle">
+<div class="dialogHead"><h2 id="briefTitle" data-i="make">整理试单需求</h2><button type="button" id="briefClose" class="dismiss" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+<div class="dialogContents">
+<p data-i="why">先说清工作量和核对规则。只用虚构样例，不填真实价格、供应商或联系方式。</p>
+<label class="stack"><span data-i="job">希望先解决</span><select id="job"></select></label>
+<label class="stack"><span data-i="volume">每批大致行数</span><select id="volume"></select></label>
+<label class="stack"><span data-i="text">可发给对方的文字</span><textarea id="message" rows="5" readonly spellcheck="false"></textarea></label>
+<div class="dialogFoot"><p id="copyStatus" role="status" data-i="local">只会复制，不会自动发送。</p><button id="copy" class="btn primary"><svg class="ic"><use href="#i-copy"/></svg><span data-i="copy">复制文字</span></button></div>
+</div>
+</dialog>
+<script>const SAMPLE_LINES=[["1","1","00107","Cable tray, 40 cm","8","14.25","114.00"],["1","2","00116","Desk clamp, matte black","16","9.75","156.00"],["1","3","00218","Felt desk mat, charcoal","12","18.75","225.00"],["1","4","00246","Dual monitor stand","4","119.50","478.00"],["1","5","00301","USB-C cable, 2 m","24","8.25","198.00"],["1","6","00322","Laptop riser, aluminium","8","44.50","356.00"],["1","7","00438","Cable ties, pack of 20","6","6.95","41.70"],["1","8","00451","Task lamp, warm white","10","33.75","337.50"],["2","9","00512","Chair mat, low pile","6","52.50","315.00"],["2","10","00525","Acoustic divider, 60 cm","4","68.00","272.00"],["2","11","00618","Mobile pedestal, two drawers","3","139.50","418.50"],["2","12","00637","Power strip, six outlets","12","27.95","335.40"],["2","13","00704","Adjustable footrest","12","18.50","231.00"],["2","14","00726","Wall rail, 90 cm","8","22.50","180.00"],["2","15","00843","Storage bin, small","18","7.25","130.50"],["2","16","00905","Label holders, set of 10","5","8.97","44.85"]];
+const PRODUCT_NAMES=["理线槽 40 厘米","黑色桌夹","深灰色毛毡桌垫","双屏显示器支架","USB-C 线 2 米","铝合金笔记本支架","扎带 20 条装","暖白光台灯","低绒椅垫","吸音隔板 60 厘米","三抽活动柜","六孔插线板","可调节脚踏板","挂墙导轨 90 厘米","小型收纳盒","标签夹 10 个装"];
+'use strict';
+
+// All numeric outputs except row, quantity and row counts are integer cents.
+function readQuoteGrid(text, options = {}) {
+  const en = options.lang === 'en';
+  const tr = (zh, english) => en ? english : zh;
+  const currency = options.currency ?? 'USD';
+  const limit = 99999999999;
+  function fail(message, row, col) {
+    let at = '';
+    if (row) at += tr('第' + row + '行', 'Row ' + row);
+    if (col) at += tr('第' + col + '列', ', column ' + col);
+    throw new Error(at ? at + tr('，', ' — ') + message : message);
+  }
+  if (currency !== 'USD' && currency !== 'CNY') fail(tr('仅支持美元或人民币。', 'Select USD or CNY.'));
+  if (typeof text !== 'string' || !text.trim()) fail(tr('请先粘贴 Excel 数据。', 'Paste cells from Excel first.'));
+  if (text.length > 1048576) fail(tr('粘贴内容过长，请减少列数或分批核对。', 'Too much text. Paste fewer columns or split the batch.'));
+
+  // Excel uses tab delimiters and doubles quotes inside a quoted field.
+  // The reported row is the spreadsheet row, even for a multiline cell.
+  const raw = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  let end = raw.length;
+  while (end && raw[end - 1] === '\n') end--;
+  const src = raw.slice(0, end);
+  const grid = [];
+  let fields = [];
+  for (let pos = 0; pos <= src.length;) {
+    const row = grid.length + 1, col = fields.length + 1;
+    if (col > 128) fail(tr('最多支持 128 列。', 'The maximum is 128 columns.'), row, col);
+    if (row > 501) fail(tr('每批最多核对 500 行商品。', 'Check up to 500 items at a time.'), row);
+    let value = '';
+    if (src[pos] === '"') {
+      let closed = false;
+      for (pos++; pos < src.length; pos++) {
+        if (src[pos] !== '"') { value += src[pos]; continue; }
+        if (src[pos + 1] === '"') { value += '"'; pos++; continue; }
+        pos++;
+        closed = true;
+        break;
+      }
+      while (src[pos] === ' ') pos++;
+      if (!closed || (pos < src.length && src[pos] !== '\t' && src[pos] !== '\n')) {
+        fail(tr('双引号不配对，请重新复制单元格。', 'Invalid quotes. Copy the cells again.'), row, col);
+      }
+    } else {
+      const start = pos;
+      while (pos < src.length && src[pos] !== '\t' && src[pos] !== '\n') pos++;
+      value = src.slice(start, pos);
+    }
+    if (/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2069\ud800-\udfff\ufeff\ufffe\uffff]/u.test(value)) {
+      fail(tr('含有异常控制字符。', 'Remove invalid control characters.'), row, col);
+    }
+    if (/^[^\S\n\t]*[\t\n]|[\n\t][^\S\n\t]*$/u.test(value)) {
+      fail(tr('单元格首尾含换行或制表符。', 'Remove tabs or line breaks at the cell boundary.'), row, col);
+    }
+    fields.push(value.trim());
+    const ending = src[pos++];
+    if (ending !== '\t') { grid.push(fields); fields = []; }
+  }
+
+  const labels = {
+    sku: tr('货号', 'SKU'), qty: tr('数量', 'quantity'), unit: tr('单价', 'unit price'),
+    quoted: tr('行金额', 'quoted amount'), name: tr('品名', 'description'),
+    line: tr('行号', 'line number'), page: tr('页码', 'page'), currency: tr('币种', 'currency'),
+    uom: tr('单位', 'unit of measure')
+  };
+  const aliases = {
+    sku: ['sku', 'skucode', 'itemno', 'itemcode', 'productcode', 'productid', 'partno', 'partnumber', 'code', '货号', '商品编码', '商品编号', '商品货号', '物料编码', '物料号', '产品编码', '产品编号', '料号'],
+    qty: ['qty', 'quantity', 'count', '数量', '采购数量', '订购数量', '件数'],
+    unit: ['unit', 'unitprice', 'unitcost', 'price', 'rate', '单价', '商品单价', '报价单价', '价格'],
+    quoted: ['total', 'amount', 'linetotal', 'lineamount', 'itemtotal', 'extendedprice', 'quoted', 'quotedamount', 'quotedtotal', '行金额', '行总价', '行总额', '原报金额', '报价金额', '金额', '总金额', '合计', '小计', '总价'],
+    name: ['description', 'desc', 'name', 'item', 'itemname', 'product', 'productname', '品名', '商品', '商品名', '商品名称', '产品名称', '名称', '描述'],
+    line: ['line', 'lineno', 'linenumber', 'row', 'rowno', 'no', '行号', '原行号', '序号'],
+    page: ['page', 'pageno', 'pagenumber', '页', '页码', '原页码'],
+    currency: [
+      'currency', 'currencycode', 'currencyname', 'currencyiso', 'currencyisocode', 'currencyiso4217',
+      'isocurrency', 'isocurrencycode', 'iso4217currencycode', 'iso4217', 'ccy', 'ccycode',
+      'quotecurrency', 'quotedcurrency', 'quotationcurrency', 'pricingcurrency', 'pricecurrency',
+      'transactioncurrency', 'settlementcurrency', 'invoicingcurrency', 'invoicecurrency', 'paymentcurrency',
+      '币种', '币种代码', '币种编码', '币种名称', '币种iso', '币别', '币别代码', '货币', '货币代码',
+      '货币种类', '货币类别', '货币名称', '报价货币', '报价币种', '报价币别', '报价货币代码',
+      '交易币种', '交易货币', '计价币种', '计价货币', '结算币种', '结算货币', '支付币种', '付款币种'
+    ],
+    uom: [
+      'uom', 'unitofmeasure', 'unitofmeasurement', 'measurementunit', 'measureunit', 'unitname',
+      'pricingunit', 'priceunit', 'orderunit', 'salesunit', 'purchaseunit', 'quantityunit', 'qtyunit',
+      '单位', '计量单位', '计价单位', '单位名称', '单位代码', '采购单位', '报价单位', '销售单位',
+      '订购单位', '商品单位', '包装单位', '价格单位', '数量单位', '基本单位', '规格单位'
+    ]
+  };
+  const keys = new Map();
+  for (const [field, names] of Object.entries(aliases)) for (const n of names) keys.set(n, field);
+  const marks = new Map([
+    ['usd', 'USD'], ['us$', 'USD'], ['$', 'USD'], ['美元', 'USD'], ['美金', 'USD'],
+    ['cny', 'CNY'], ['rmb', 'CNY'], ['人民币', 'CNY'], ['元', 'CNY'], ['¥', 'CNY'], ['￥', 'CNY']
+  ]);
+  const wrongCurrency = tr('请核对币种，整批仅接受 ', 'Use one currency throughout this batch, ') + currency + tr('。', '.');
+  const normalized = v => v.normalize('NFKC').toLowerCase().replace(/[\s_().#\-]/g, '');
+  function headerKey(name, col) {
+    if (keys.has(name)) return keys.get(name);
+    for (const [mark, code] of marks) {
+      let body;
+      if (name.startsWith(mark)) body = name.slice(mark.length);
+      else if (name.endsWith(mark)) body = name.slice(0, -mark.length);
+      else continue;
+      const key = keys.get(body);
+      if (key !== 'unit' && key !== 'quoted') continue;
+      if (code !== currency) fail(wrongCurrency, 1, col);
+      return key;
+    }
+    // Do not silently discard price columns marked with another currency.
+    const currencyTag = /^(?:[a-z]{3}|[a-z]{0,3}\p{Sc}|欧元|英镑|日元|日圆|港元|港币|台币|新台币|韩元|澳元|加元)$/u;
+    for (const label of [...aliases.unit, ...aliases.quoted]) {
+      if ((name.startsWith(label) && currencyTag.test(name.slice(label.length))) ||
+          (name.endsWith(label) && currencyTag.test(name.slice(0, -label.length)))) {
+        fail(wrongCurrency, 1, col);
+      }
+    }
+    // Currency metadata must never disappear as an unrecognized extra column.
+    if (/(?:[币幣]|[匯汇]率|currenc|ccy|^curr$|iso4217|[美日欧加澳]元|美金|英镑|\p{Sc}|^(?:usd|cny|rmb|eur|gbp|jpy|hkd|cad|aud|nzd|krw|twd|sgd|chf)$)/u.test(name)) {
+      fail(tr('无法识别币种列，请将列名改为“币种”并确认每行币种。', 'Unrecognized currency heading. Use Currency and check each row.'), 1, col);
+    }
+    return null;
+  }
+  const required = ['sku', 'qty', 'unit', 'quoted'];
+  const first = grid[0];
+  const cols = Object.create(null);
+  let offset = 0;
+  const ignoredNames = [];
+  // In a four-column data row the SKU may literally be "SKU" or "Total".
+  const likelyData = first.length === 4 && !first.slice(1).some(v => keys.has(normalized(v)));
+  const headings = first.map(normalized);
+  const names = likelyData ? [] : headings.map((v, i) => headerKey(v, i + 1));
+  // Bare "Unit" is a legacy unit-price heading unless a separate price exists.
+  if (names.some((key, i) => key === 'unit' && headings[i] !== 'unit')) {
+    headings.forEach((h, i) => { if (h === 'unit') names[i] = 'uom'; });
+  }
+  if (names.some(Boolean)) {
+    offset = 1;
+    const seen = new Set();
+    for (let i = 0; i < names.length; i++) {
+      const key = names[i];
+      if (!headings[i]) fail(tr('表头不能为空。', 'Add a column heading.'), 1, i + 1);
+      if (seen.has(headings[i]) || (key && key in cols)) {
+        fail(tr('表头重复，请只保留一列', 'Duplicate heading. Keep one column for ') +
+          (key ? labels[key] : tr('同名数据', 'this field')) + tr('。', '.'), 1, i + 1);
+      }
+      seen.add(headings[i]);
+      if (key) cols[key] = i;
+      else ignoredNames.push(first[i]);
+    }
+    const missing = required.filter(k => !(k in cols)).map(k => labels[k]);
+    if (missing.length) fail(tr('未找到必需列 ', 'Missing required column(s) ') + missing.join(tr('、', ', ')) + tr('。', '.'), 1);
+  } else {
+    if (first.length !== 4) {
+      fail(tr('请从 Excel 复制四列，依次为货号、数量、单价、行金额。其他顺序需带表头。', 'Copy four Excel columns in order (SKU, quantity, unit price, amount), or include column headings.'), 1);
+    }
+    required.forEach((k, i) => { cols[k] = i; });
+  }
+  if (grid.length === offset) fail(tr('仅有表头，请粘贴商品行。', 'Include items below the headings.'));
+  if (grid.length - offset > 500) fail(tr('每批最多核对 500 行商品。', 'Check up to 500 items at a time.'), 501 + offset);
+
+  function integer(value, max, label, row, col) {
+    if (!/^(?:[1-9]\d{0,6}|[1-9]\d{0,2}(?:,\d{3}){1,2})$/.test(value) || Number(value.replace(/,/g, '')) > max) {
+      fail(label + tr('须为 1 到 ', ' must be a whole number from 1 to ') + max.toLocaleString('en-US') + tr('。', '.'), row, col);
+    }
+    return Number(value.replace(/,/g, ''));
+  }
+  function cents(v, label, row, col) {
+    if (v.length > 40 || /[\n\t]/.test(v)) fail(label + tr('格式不正确。', ' has an invalid format.'), row, col);
+    let value = v.toLowerCase();
+    const tokens = /^(us\$|usd|cny|rmb|人民币|美元|美金|元|[$¥￥])\s*|\s*(us\$|usd|cny|rmb|人民币|美元|美金|元|[$¥￥])$/u;
+    const mark = tokens.exec(value);
+    if (mark) {
+      if (marks.get(mark[1] || mark[2]) !== currency) fail(wrongCurrency, row, col);
+      value = value.replace(tokens, '');
+    }
+    if (/[\p{Sc}\u3400-\u9fff]|[a-z]{3}/u.test(value)) fail(wrongCurrency, row, col);
+    const m = /^(0|[1-9]\d{0,8}|[1-9]\d{0,2}(?:,\d{3}){1,2})(?:\.(\d{1,2}))?$/.exec(value);
+    if (!m) fail(label + tr('须为 0 至 999,999,999.99 的金额，最多两位小数。', ' must be 0 to 999,999,999.99 with at most two decimals.'), row, col);
+    return Number(m[1].replace(/,/g, '')) * 100 + Number((m[2] || '').padEnd(2, '0'));
+  }
+  const controlRows = String(options.expectedRows ?? '').trim();
+  const controlTotal = String(options.expectedTotal ?? '').trim();
+  const expectedRows = controlRows ? integer(controlRows, 500, tr('原表行数', 'Original row count')) : null;
+  const expectedCents = controlTotal ? cents(controlTotal, tr('原表小计', 'Original subtotal')) : null;
+  const rows = [];
+  let subtotal = 0;
+  for (let i = offset; i < grid.length; i++) {
+    const items = grid[i], row = i + 1;
+    if (items.length !== first.length) {
+      fail(tr('列数应为 ', 'Expected ') + first.length + tr('，实际为 ', ' columns, received ') + items.length + tr('。', '.'), row);
+    }
+    const cell = k => items[cols[k]] ?? '';
+    for (const k of required) {
+      if (!cell(k)) fail(labels[k] + tr('不能为空。', ' is required.'), row, cols[k] + 1);
+    }
+    if ('currency' in cols && marks.get(cell('currency').toLowerCase()) !== currency) fail(wrongCurrency, row, cols.currency + 1);
+    if ('uom' in cols && !cell('uom')) fail(labels.uom + tr('不能为空。', ' is required.'), row, cols.uom + 1);
+    for (const k of ['sku', 'uom', 'name', 'line', 'page']) {
+      const v = cell(k);
+      const length = k === 'name' ? 500 : (k === 'sku' || k === 'uom') ? 100 : 48;
+      if (v.length > length || /^[=+\-@]/.test(v.normalize('NFKC').trim()) || (k !== 'name' && /[\t\n]/.test(v))) {
+        fail(labels[k] + tr('过长或含有公式、异常字符，请使用纯文本。', ' is too long or includes formula or control characters. Use plain text.'), row, cols[k] + 1);
+      }
+    }
+    const qty = integer(cell('qty'), 9999999, labels.qty, row, cols.qty + 1);
+    const unit = cents(cell('unit'), labels.unit, row, cols.unit + 1);
+    const quoted = cents(cell('quoted'), labels.quoted, row, cols.quoted + 1);
+    if (unit > Math.floor(limit / qty)) fail(tr('复算行金额超过 999,999,999.99。', 'Recalculated line exceeds 999,999,999.99.'), row, cols.unit + 1);
+    const calc = qty * unit;
+    subtotal += quoted;
+    if (subtotal > limit) fail(tr('原报小计超过 999,999,999.99。', 'Quoted subtotal exceeds 999,999,999.99.'), row, cols.quoted + 1);
+    rows.push({row, line: cell('line'), page: cell('page'), sku: cell('sku'), name: cell('name'), uom: cell('uom'), qty, unit, quoted, calc, diff: quoted - calc});
+  }
+  if (expectedRows !== null && expectedRows !== rows.length) {
+    fail(tr('原表有 ', 'Expected ') + expectedRows + tr(' 行，粘贴了 ', ' items, pasted ') + rows.length + tr(' 行，请检查是否漏行。', '. Check for missing rows.'));
+  }
+  if (expectedCents !== null && expectedCents !== subtotal) {
+    fail(tr('原表小计为 ', 'Expected subtotal ') + (expectedCents / 100).toFixed(2) + tr('，粘贴行金额合计为 ', ', pasted amounts total ') + (subtotal / 100).toFixed(2) + tr('，请检查是否漏行或包含税费。', '. Check for omissions or taxes.'));
+  }
+  return {rows, currency, mode: 'paste', expectedRows, expectedCents, ignored: ignoredNames.length, ignoredNames};
+}
+
+'use strict';
+// Both sample and pasted quotes use the same TSV reader. A is an earlier, fictional edition.
+function makeExamples(lang) {
+  const head = ['Page','Line','SKU','Description','Qty','Unit USD','Total USD'];
+  const grid = SAMPLE_LINES.map((r,i)=>[r[0],r[1],r[2],lang==='zh'?PRODUCT_NAMES[i]:r[3],...r.slice(4)]);
+  const before=grid.map(r=>{
+    let x=r.slice();
+    if(x[2]==='00451')x.splice(4,3,'9','37.50','337.50');
+    if(x[2]==='00637')x.splice(4,3,'12','28.70','344.40');
+    if(x[2]==='00704')x.splice(4,3,'12','18.50','222.00');
+    return x;
+  });
+  const parse=rows=>{
+    const out=readQuoteGrid([head,...rows].map(r=>r.join('\t')).join('\n'),{lang,currency:'USD',expectedRows:'16',expectedTotal:'3833.45'});
+    out.mode='sample';
+    return out;
+  };
+  return [parse(before),parse(grid)];
+}
+function indexQuote(report, version, lang) {
+  const table=new Map();
+  for(const r of report.rows) {
+    if(table.has(r.sku)) {
+      const k=table.get(r.sku).row;
+      const e=new Error(lang==='en'?'Quote '+version+' has the same SKU on pasted rows '+k+' and '+r.row+'. Give each variant its own SKU before comparing.':
+        '报价 '+version+' 的粘贴区第 '+k+'、'+r.row+' 行货号重复。请先为不同规格设置唯一货号。');
+      e.side=version;
+      throw e;
+    }
+    table.set(r.sku,r);
+  }
+  return table;
+}
+function practiceRows(lang,original){
+  const prefix=lang==='zh'?'货号\t数量\t单价 (USD)\t行金额 (USD)\n':'SKU\tQty\tUnit USD\tTotal USD\n';
+  const first='00704\t12\t18.50\t222.00\n00637\t12\t28.70\t344.40\n00451\t9\t37.50\t337.50';
+  const second='00637\t12\t27.95\t335.40\n00451\t10\t33.75\t337.50\n00704\t12\t18.50\t231.00';
+  return prefix+(original?first:second);
+}
+function isPracticeGrid(input){
+  const normalized=input.replace(/\r\n?/g,'\n').trim();
+  return ['zh','en'].some(lang=>[true,false].some(original=>normalized===practiceRows(lang,original)));
+}
+function summarizeQuote(report) {
+  return report.rows.reduce((s,r)=>{
+    s.quoted+=r.quoted;s.calc+=r.calc;s.diff+=r.diff;
+    if(r.diff){s.review++; if(r.diff>0)s.over+=r.diff;else s.under+=r.diff;}
+    return s;
+  },{quoted:0,calc:0,diff:0,review:0,over:0,under:0});
+}
+function compareQuotes(base,revision,lang) {
+  if(base.currency!==revision.currency)throw new Error(lang==='en'?'Use the same currency for both quotes.':'两版必须是同一币种。');
+  const a=indexQuote(base,'A',lang), b=indexQuote(revision,'B',lang);
+  const zn=lang==='zh';
+  const changes=[];
+  const list=[...new Set([...b.keys(),...a.keys()])];
+  for(const sku of list) {
+    const old=a.get(sku)??null, now=b.get(sku)??null, tags=[];
+    if(!old)tags.push(zn?'新增':'Added');
+    else if(!now)tags.push(zn?'移除':'Removed');
+    else {
+      if((old.uom||'').trim()!==(now.uom||'').trim()){
+        throw new Error(zn?'A 粘贴区第 '+old.row+' 行与 B 粘贴区第 '+now.row+' 行的计价单位不同或一侧缺失。请先确认单位并统一，未自动换算。':
+          'Units differ or are missing on one side at pasted rows A '+old.row+' and B '+now.row+'. Confirm both units first. No conversion was applied.');
+      }
+      if(old.qty!==now.qty)tags.push(zn?'数量':'Qty');
+      if(old.unit!==now.unit)tags.push(zn?'单价':'Price');
+      if(old.name!==now.name)tags.push(zn?'品名':'Name');
+      if(!tags.length&&old.quoted!==now.quoted)tags.push(zn?'行金额':'Amount');
+    }
+    const changed=tags.length>0;
+    const flagOld=!!old?.diff,flagNew=!!now?.diff;
+    if(flagOld||flagNew)tags.push((flagOld&&flagNew?'A+B':flagOld?'A':'B')+(zn?' 待核算':' math'));
+    let status=tags.length?tags.join(zn?'、':' + '):(zn?'相同':'Same');
+    if(tags[0]===(zn?'行金额':'Amount')&&(flagOld||flagNew))status=(flagOld&&flagNew?'A+B':flagOld?'A':'B')+(zn?' 行额待核':' amount check');
+    const delta=(now?.quoted||0)-(old?.quoted||0);
+    changes.push({sku,old,now,delta,changed,review:flagOld||flagNew,status,tags});
+  }
+  const sumA=summarizeQuote(base), sumB=summarizeQuote(revision);
+  const stats=changes.reduce((s,r)=>{
+    s.changes+=Number(r.changed);s.review+=Number(r.review);s.attention+=Number(r.changed||r.review);
+    if(!r.old)s.add++;if(!r.now)s.remove++;
+    if(r.delta>0)s.up+=r.delta;else if(r.delta<0)s.down+=r.delta;
+    return s;
+  },{changes:0,review:0,attention:0,add:0,remove:0,up:0,down:0});
+  const delta=sumB.quoted-sumA.quoted;
+  if(delta!==stats.up+stats.down)throw new Error(zn?'差额未对平，请检查两版数据。':'The differences do not reconcile. Check both quotes.');
+  return {sumA,sumB,stats,changes,delta};
+}
+
+;
+// Synchronous, local XLSX snapshots. No script, link, macro, or formula cells.
+function makeQuoteWorkbook(report, lang = 'zh') {
+  return makeDocForgeSnapshot(report, lang, null);
+}
+function makeComparisonWorkbook(base, revision, changes, lang = 'zh') {
+  return makeDocForgeSnapshot(base, lang, {revision, changes});
+}
+function makeDocForgeSnapshot(report, lang, comparison) {
+  'use strict';
+  const zh = lang === 'zh';
+  const say = (cn, en) => zh ? cn : en;
+  function requireValue(valid) {
+    if (!valid) throw new Error(say('无法生成快照，请重新核对输入数据。', 'Check the input again before exporting.'));
+  }
+  requireValue(zh || lang === 'en');
+  const safe = Number.isSafeInteger;
+  const amount = n => safe(n) && n >= 0 && n <= 99999999999;
+  const sum = (list, key) => list.reduce((v, r) => v+r[key], 0);
+  const uom = row => row?.uom ?? '';
+  function validate(input) {
+    requireValue(input && Array.isArray(input.rows));
+    const {rows, currency, mode, expectedRows, expectedCents} = input;
+    requireValue(rows.length > 0 && rows.length <= 500 && ['USD', 'CNY'].includes(currency));
+    requireValue(['sample','offset','paste','practice'].includes(mode));
+    requireValue(input.ignored == null || (safe(input.ignored) && input.ignored >= 0));
+    for (const r of rows) {
+      requireValue(r && safe(r.row) && r.row > 0 && r.row <= 999999999);
+      requireValue(typeof r.sku === 'string' && r.sku.trim().length > 0);
+      requireValue(typeof uom(r) === 'string');
+      requireValue(safe(r.qty) && r.qty > 0 && r.qty <= 9999999);
+      requireValue(amount(r.quoted) && amount(r.unit) && amount(r.calc) && r.calc === r.unit*r.qty && r.diff === r.quoted-r.calc);
+    }
+    const total = sum(rows,'quoted');
+    requireValue(amount(total));
+    requireValue(expectedRows == null || expectedRows === rows.length);
+    requireValue(expectedCents == null || expectedCents === total);
+  }
+  validate(report);
+  const {currency} = report;
+  if (comparison) {
+    const {revision,changes} = comparison;
+    validate(revision);
+    requireValue(revision.currency === currency && Array.isArray(changes));
+    const a = new Map(report.rows.map(r=>[r.sku,r]));
+    const b = new Map(revision.rows.map(r=>[r.sku,r]));
+    requireValue(a.size === report.rows.length && b.size === revision.rows.length);
+    const remaining = new Set([...a.keys(),...b.keys()]);
+    const same = (r, expected) => r == null ? !expected :
+      expected && uom(r)===uom(expected) && ['sku','row','line','page','name','qty','unit','quoted','calc','diff'].every(k=>r[k]===expected[k]);
+    requireValue(changes.length === remaining.size);
+    for (const c of changes) {
+      requireValue(c && remaining.delete(c.sku) && same(c.old,a.get(c.sku)) && same(c.now,b.get(c.sku)));
+      if (c.old && c.now && uom(c.old).trim() !== uom(c.now).trim()) {
+        throw new Error(say('同一货号的计价单位不同，无法导出对照表。','A SKU has different units across the quotes. Check the units before exporting.'));
+      }
+      requireValue(typeof c.status === 'string' && c.status.trim() && typeof c.changed === 'boolean');
+      requireValue(c.delta === (c.now?.quoted ?? 0)-(c.old?.quoted ?? 0));
+      requireValue(c.changed || (!!c.old && !!c.now && c.delta===0));
+    }
+  }
+  const cents = n => (n<0 ? '-' : '') + Math.floor(Math.abs(n)/100) + '.' + String(Math.abs(n)%100).padStart(2,'0');
+  const source = mode => ({
+    sample:say('虚构报价','Fictional quote'),
+    offset:say('正负差异相抵样例','Offsetting differences example'),
+    paste:say('粘贴数据','Pasted rows'),
+    practice:say('虚构练习数据','Fictional practice data')
+  })[mode];
+  const names = comparison ? (zh ? ['两版对照','A 原版明细','B 新版明细'] : ['Comparison','A Original','B Revised']) :
+                             (zh ? ['全部明细','仅差异'] : ['All lines','Review only']);
+  const headers = zh ? ['输入行','页码','原行号','货号','品名','数量','单价','原报金额','复算金额','差额','核对结果']
+                     : ['Input row','Page','Line','SKU','Item','Qty','Unit price','Quoted','Recalculated','Difference','Check'];
+  const letters = 'ABCDEFGHIJKLMN';
+  const xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const main = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+  const esc = value => {
+    const s = String(value);
+    requireValue(s.length <= 32767 && !/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF\uD800-\uDFFF]/u.test(s));
+    // An Excel escape sequence in an identifier must remain literal.
+    return s.replace(/_(?=x[\da-f]{4}_)/gi,'_x005F_').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r/g,'&#13;');
+  };
+  const text = (address, s, value) => '<c r="'+address+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+esc(value)+'</t></is></c>';
+  const num = (address, s, value) => '<c r="'+address+'" s="'+s+'"><v>'+value+'</v></c>';
+  const rowXML = (i, h, cells) => '<row r="'+i+'" ht="'+h+'" customHeight="1">'+cells+'</row>';
+  function countedWidth(s) {
+    let w = 0;
+    for (const ch of String(s)) w += ch === '\t' ? 4 : /[^\x00-\x7F]/.test(ch) ? 2.2 : /[MW@#%]/.test(ch) ? 1.5 : 1;
+    return w;
+  }
+  function linesFor(s, width) {
+    return String(s).split(/\r\n?|\n/).reduce((n,t)=>n+Math.max(1,Math.ceil(countedWidth(t)/(width-2))),0);
+  }
+  const rows = comparison ? report.rows.concat(comparison.revision.rows) : report.rows;
+  const includeUnit = rows.some(r=>uom(r).trim());
+  const unitLabel = say('计价单位','Unit');
+  function widthFor(field, min, max) {
+    return Math.min(max, Math.ceil(Math.max(min, ...rows.map(r=>countedWidth(r[field] ?? '')+3))));
+  }
+  const moneyWidth = Math.max(16, Math.max(cents(sum(rows,'quoted')).length,cents(sum(rows,'calc')).length)+7);
+  const widths = [13,widthFor('page',10,15),widthFor('line',11,17),widthFor('sku',16,32),widthFor('name',28,46),13,17,moneyWidth,Math.max(18,moneyWidth),moneyWidth+1,16];
+  if (includeUnit) {
+    widths.push(widthFor('uom',14,28));
+    headers.push(unitLabel);
+  }
+  const columns = values=>values.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('');
+  const control = ({expectedRows,expectedCents}) => (expectedRows == null && expectedCents == null)
+    ? say('仅核算输入行。未提供原表行数和小计，无法核对完整性。','Only the input rows were checked. No source row count or subtotal was provided to check completeness.')
+    : say('原表核对（全部输入）　','Source checks for all input rows     ')+
+      (expectedRows == null ? say('行数未提供','No source count') : say('行数相符 ','Row count matched at ')+expectedRows)+
+      '     '+(expectedCents == null ? say('原报小计未提供','No source subtotal') : say('原报小计相符 ','Quoted subtotal matched at ')+currency+' '+cents(expectedCents));
+  const note = say('差额为原报金额减去数量与单价的乘积。正负差可以抵消。修改原表后请重新核对并导出。',
+                   'Difference is quoted minus quantity × unit price. Differences can cancel out. Recheck and export again if the input changes.');
+  function coverage(a, b) {
+    const only = say('仅导出已识别的字段。','Only recognized fields were exported. ');
+    const left = a.ignored || 0, right = b?.ignored || 0;
+    if (!left && !right) return only;
+    if (b) return only + say('忽略的额外列数为 A '+left+' 列、B '+right+' 列。','Extra columns ignored in A and B were '+left+' and '+right+', respectively.');
+    return only + say('已忽略 '+left+' 个额外列。',left+' extra '+(left===1?'column was':'columns were')+' ignored.');
+  }
+
+  // Styles are shared between the two worksheets. User strings only reach inline text cells.
+  const fonts = [['193B3F',10,0],['FFFFFF',14,1],['FFFFFF',10,1],['104D46',10,1],
+                 ['455F62',10,0],['983E10',10,1],['18537A',10,1],['176755',10,0]];
+  const fills = ['143B3F','146458','DEF0E9','F4F8F7','FFF0DC','E9F4FE'];
+  const formats = [];
+  function style(font=0, fill=0, fmt=0, align='left', wrap=false) {
+    return formats.push('<xf numFmtId="'+fmt+'" fontId="'+font+'" fillId="'+fill+'" borderId="0" xfId="0" applyAlignment="1" applyFont="1" applyFill="1" applyNumberFormat="1"><alignment horizontal="'+align+'" vertical="center"'+(wrap?' wrapText="1"':'')+(align==='center'?'':' indent="1"')+'/></xf>')-1;
+  }
+  formats.push('<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>');
+  const title = style(1,2), label = style(3,4), small = style(4,5,0,'left',true), header = style(2,3,0,'center');
+  const warning = style(5,6,0,'left',true);
+  const totalStyle = style(3,4,164,'right'), netStyle = style(3,4,165,'right');
+  const bands = [0,5,6,7].map((fill,i)=>{
+    const emphasis = i===2 ? 5 : i===3 ? 6 : 7;
+    return {
+      position:style(0,fill,0,'right'), id:style(0,fill,49,'left',true), desc:style(0,fill,49,'left',true),
+      quantity:style(0,fill,3,'right'), money:style(0,fill,164,'right'), delta:style(emphasis,fill,165,'right'),
+      check:style(emphasis,fill,0,'center')
+    };
+  });
+  const styles = xml+'<styleSheet xmlns="'+main+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="&quot;+&quot;#,##0.00;-#,##0.00;0.00"/></numFmts>'+
+    '<fonts count="'+fonts.length+'">'+fonts.map(([color,size,bold])=>'<font>'+(bold?'<b/>':'')+'<sz val="'+size+'"/><color rgb="FF'+color+'"/><name val="Calibri"/><family val="2"/></font>').join('')+'</fonts>'+
+    '<fills count="'+(fills.length+2)+'"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
+    fills.map(color=>'<fill><patternFill patternType="solid"><fgColor rgb="FF'+color+'"/><bgColor indexed="64"/></patternFill></fill>').join('')+'</fills>'+
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="'+formats.length+'">'+formats.join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+
+  function sheet(input, index, reviewOnly=false) {
+    const flagged = input.rows.filter(r => r.diff !== 0);
+    const list = reviewOnly ? flagged : input.rows;
+    const heading = 'DocForge    /    '+say('报价核对快照','Quote check snapshot')+'    ·    '+names[index]+'    ·    '+source(input.mode)+'    ·    '+currency;
+    const counts = zh ? '本页 '+list.length+' 行    ·    '+flagged.length+' 行待复核'
+                      : list.length+' '+(list.length===1?'row':'rows')+' on this sheet    ·    '+flagged.length+' to review';
+    const net = sum(list,'diff');
+    const caution = net===0 && flagged.length>0 ? say('    ·    正负差正好抵消','    ·    Differences cancel out') : '';
+    const data = [
+      rowXML(1,34,text('A1',title,heading)),
+      rowXML(2,27,text('A2',label,counts+caution)+text('F2',label,say('本表合计','Sheet totals'))+
+        num('H2',totalStyle,cents(sum(list,'quoted')))+num('I2',totalStyle,cents(sum(list,'calc')))+
+        num('J2',netStyle,cents(net))+text('K2',label,currency)),
+      rowXML(3,24,text('A3',small,control(input))),
+      rowXML(4,42,text('A4',input.ignored?warning:small,coverage(input)+'\n'+note)),
+      rowXML(5,26,headers.map((v,i)=>text(letters[i]+'5',header,v)).join(''))
+    ];
+    list.forEach((r,k)=>{
+      const i = k+6;
+      const st = bands[r.diff>0 ? 2 : r.diff<0 ? 3 : k%2];
+      const check = r.diff===0 ? say('一致','Matches') : r.diff>0 ? say('原报较高','Quoted high') : say('原报较低','Quoted low');
+      const ids = [r.page??'',r.line??'',r.sku,r.name??''];
+      const lines = Math.max(includeUnit ? linesFor(uom(r),widths[11]) : 1,...ids.map((v,j)=>linesFor(v,widths[j+1])));
+      const height = Math.min(405,Math.max(23,17*lines+6));
+      data.push(rowXML(i,height,num('A'+i,st.position,r.row)+
+        ids.map((v,j)=>text(letters[j+1]+i,j===3?st.desc:st.id,v)).join('')+
+        num('F'+i,st.quantity,r.qty)+num('G'+i,st.money,cents(r.unit))+
+        num('H'+i,st.money,cents(r.quoted))+num('I'+i,st.money,cents(r.calc))+
+        num('J'+i,st.delta,cents(r.diff))+text('K'+i,st.check,check)+(includeUnit ? text('L'+i,st.id,uom(r)) : '')));
+    });
+    const last = includeUnit ? 'L' : 'K';
+    return worksheet(data, widths, ['A1:'+last+'1','A2:E2','F2:G2','A3:'+last+'3','A4:'+last+'4'], index);
+  }
+  function compareSheet({revision,changes}) {
+    const changed = changes.filter(c=>c.changed).length;
+    const reviews = changes.filter(c=>c.old?.diff || c.now?.diff).length;
+    const count = zh ? '共 '+changes.length+' 个货号    ·    '+changed+' 个变动    ·    '+reviews+' 个待核算'
+                     : changes.length+' '+(changes.length===1?'SKU':'SKUs')+'    ·    '+changed+' changed    ·    '+reviews+' for math review';
+    const offset = changes.some(c=>c.delta!==0) && sum(changes,'delta')===0 ? say('    ·    正负差相抵','    ·    Changes offset') : '';
+    const titleA = say('A 原版','A original'), titleB = say('B 新版','B revised');
+    const heading = 'DocForge    /    '+say('报价对照快照','Quote comparison snapshot')+'    ·    '+titleA+' → '+titleB+'    ·    '+currency;
+    const desc = 'A   '+source(report.mode)+'     /     B   '+source(revision.mode)+'     ·    '+
+      say('货号按原文匹配，区分大小写。两张明细表分别标出数量与单价乘积偏离行金额的记录。',
+          'SKUs are case-sensitive. The two detail sheets flag line amounts that differ from quantity × unit price.');
+    const rule = say('行额变化为 B 行金额减 A 行金额。缺项留空，计算变化时按零计。此处比较原报金额，未做改价或汇率换算。',
+                     'Change is B quoted minus A quoted. Missing items stay blank and count as zero for the change. No prices or currencies are converted.');
+    const cols = [widths[3],Math.min(36,Math.ceil(Math.max(18,...changes.map(c=>countedWidth(c.status)+4)))),13,13,13,13,17,17,moneyWidth,moneyWidth,moneyWidth+1,widths[4],widths[4]];
+    const h = zh ? ['货号','变动类型','A 输入行','B 输入行','A 数量','B 数量','A 单价','B 单价','A 行金额','B 行金额','行额变化','A 品名','B 品名']
+                 : ['SKU','Change type','A row','B row','A qty','B qty','A unit price','B unit price','A quoted','B quoted','Change','A item','B item'];
+    if (includeUnit) {
+      cols.push(widths[11]);
+      h.push(unitLabel);
+    }
+    const data = [
+      rowXML(1,34,text('A1',title,heading)),
+      rowXML(2,27,text('A2',label,count+offset)+text('G2',label,say('原报合计','Quoted totals'))+
+         num('I2',totalStyle,cents(sum(report.rows,'quoted')))+num('J2',totalStyle,cents(sum(revision.rows,'quoted')))+
+         num('K2',netStyle,cents(sum(changes,'delta')))+text('L2',label,currency)),
+      rowXML(3,24,text('A3',small,desc)),
+      rowXML(4,42,text('A4',report.ignored||revision.ignored?warning:small,coverage(report,revision)+'\n'+rule)),
+      rowXML(5,26,h.map((v,i)=>text(letters[i]+'5',header,v)).join(''))
+    ];
+    changes.forEach((c,k)=>{
+      const i=k+6;
+      const st=bands[c.changed || c.old?.diff || c.now?.diff ? (c.delta<0 ? 3 : 2) : k%2];
+      const v = (letter,r,field,style,isMoney=false) => r ? num(letter+i,style,isMoney?cents(r[field]):r[field]) :
+        '<c r="'+letter+i+'" s="'+style+'"/>';
+      const measure = uom(c.now || c.old);
+      const lines = Math.max(linesFor(c.sku,cols[0]),linesFor(c.status,cols[1]),linesFor(c.old?.name??'',cols[11]),linesFor(c.now?.name??'',cols[12]),includeUnit?linesFor(measure,cols[13]):1);
+      const height = Math.min(405,Math.max(23,17*lines+6));
+      data.push(rowXML(i,height,text('A'+i,st.id,c.sku)+text('B'+i,st.desc,c.status)+
+        v('C',c.old,'row',st.position)+v('D',c.now,'row',st.position)+
+        v('E',c.old,'qty',st.quantity)+v('F',c.now,'qty',st.quantity)+
+        v('G',c.old,'unit',st.money,true)+v('H',c.now,'unit',st.money,true)+
+        v('I',c.old,'quoted',st.money,true)+v('J',c.now,'quoted',st.money,true)+
+        num('K'+i,st.delta,cents(c.delta))+text('L'+i,st.desc,c.old?.name??'')+text('M'+i,st.desc,c.now?.name??'')+
+        (includeUnit ? text('N'+i,st.id,measure) : '')));
+    });
+    const last = includeUnit ? 'N' : 'M';
+    return worksheet(data,cols,['A1:'+last+'1','A2:F2','G2:H2','L2:'+last+'2','A3:'+last+'3','A4:'+last+'4'],0);
+  }
+  function worksheet(data, widths, merges, index) {
+    const end=letters[widths.length-1]+data.length;
+    return xml+'<worksheet xmlns="'+main+'"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+end+'"/>'+
+      '<sheetViews><sheetView showGridLines="0" workbookViewId="0" zoomScale="90"'+(index===0?' tabSelected="1"':'')+'>'+
+      '<pane ySplit="5" topLeftCell="A6" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A6" sqref="A6"/></sheetView></sheetViews>'+
+      '<sheetFormatPr defaultRowHeight="18"/><cols>'+columns(widths)+'</cols><sheetData>'+data.join('')+'</sheetData>'+
+      '<autoFilter ref="A5:'+end+'"/><mergeCells count="'+merges.length+'">'+merges.map(v=>'<mergeCell ref="'+v+'"/>').join('')+'</mergeCells>'+
+      '<pageMargins left="0.3" right="0.3" top="0.45" bottom="0.45" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>';
+  }
+  function relationships(pairs) {
+    return xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      pairs.map(([kind,target],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+kind+'" Target="'+target+'"/>').join('')+'</Relationships>';
+  }
+  const pages = comparison ? [compareSheet(comparison),sheet(report,1),sheet(comparison.revision,2)] : [sheet(report,0),sheet(report,1,true)];
+  const paths = pages.map((_,i)=>'worksheets/sheet'+(i+1)+'.xml');
+  const files = [
+    ['[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+
+      [['workbook.xml','sheet.main'],['styles.xml','styles'],...paths.map(p=>[p,'worksheet'])].map(([p,t])=>'<Override PartName="/xl/'+p+'" ContentType="'+type+t+'+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',relationships([['officeDocument','xl/workbook.xml']])],
+    ['xl/workbook.xml',xml+'<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><bookViews><workbookView activeTab="0" firstSheet="0"/></bookViews><sheets>'+
+      names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels',relationships([...paths.map(p=>['worksheet',p]),['styles','styles.xml']])],
+    ['xl/styles.xml',styles],...pages.map((s,i)=>['xl/'+paths[i],s])
+  ];
+
+  // ZIP method 0 keeps this usable offline in browsers with no compression APIs.
+  const table = new Uint32Array(256);
+  for (let i=0;i<256;i++) {
+    let c = i;
+    for (let j=0;j<8;j++) c = c&1 ? 0xedb88320^(c>>>1) : c>>>1;
+    table[i] = c;
+  }
+  const encoder = new TextEncoder();
+  const entries = files.map(([p,s])=>{
+    const name=encoder.encode(p), body=encoder.encode(s);
+    let crc = 0xffffffff;
+    for (const b of body) crc = table[(crc^b)&255]^(crc>>>8);
+    return {name,body,crc:(crc^0xffffffff)>>>0};
+  });
+  const length = entries.reduce((n,e)=>n+76+e.name.length*2+e.body.length,22);
+  const out = new Uint8Array(length), view = new DataView(out.buffer);
+  let cursor=0;
+  const u16 = n=>{view.setUint16(cursor,n,true);cursor+=2;};
+  const u32 = n=>{view.setUint32(cursor,n,true);cursor+=4;};
+  const write = data=>{out.set(data,cursor);cursor+=data.length;};
+  function fileHeader(e) {
+    u16(20);u16(0x800);u16(0);u16(0);u16(33);
+    u32(e.crc);u32(e.body.length);u32(e.body.length);u16(e.name.length);u16(0);
+  }
+  for (const e of entries) {
+    e.offset=cursor;u32(0x04034b50);fileHeader(e);write(e.name);write(e.body);
+  }
+  const start=cursor;
+  for (const e of entries) {
+    u32(0x02014b50);u16(20);fileHeader(e);u16(0);u16(0);u16(0);u32(0);u32(e.offset);write(e.name);
+  }
+  const size=cursor-start;
+  u32(0x06054b50);u16(0);u16(0);u16(entries.length);u16(entries.length);u32(size);u32(start);u16(0);
+  requireValue(cursor===out.length);
+  return out;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = makeQuoteWorkbook;
+  module.exports.makeQuoteWorkbook = makeQuoteWorkbook;
+  module.exports.makeComparisonWorkbook = makeComparisonWorkbook;
+}
+
+;
+'use strict';
+(()=>{
+const byId=id=>document.getElementById(id);
+const show=(id,text)=>{byId(id).textContent=String(text)};
+const action=(id,run)=>byId(id).addEventListener('click',run);
+const el=(name,text,cls)=>{
+  const e=document.createElement(name);
+  if(text!==null&&text!==undefined)e.textContent=String(text);
+  if(cls)e.className=cls;
+  return e;
+};
+const strings={
+ brand:['报价核对','Quote check'],privacy:['本机计算 · 数据不上传','Offline · No uploads'],
+ pair:['两版对照','Compare quotes'],single:['单表复算','Check one quote'],
+ clear:['清除并恢复样例','Clear & reset'],paste:['粘贴 Excel 数据','Paste from Excel'],
+ export:['导出 Excel','Save Excel'],prev:['上一页','Back'],next:['下一页','Next'],
+ need:['想核对一批报价单？','Need a whole batch checked?'],
+ brief:['生成一段需求说明，发给提供试用的人。说明不含任何表格内容。','Draft a short request to send back. No prices or table contents are included.'],
+ make:['整理试单需求','Draft a request'],currency:['币种','Currency'],expected:['原表商品行数','Original item count'],subtotal:['原表小计','Quoted subtotal'],
+ fill:['填入练习数据','Try sample rows'],cancel:['取消','Cancel'],run:['开始核对','Check rows'],
+ why:['只选择任务和大致行数。你可以把生成的短句发给对方，先确认能否试做。','Pick a task and a rough size. Use the draft to ask whoever shared this file about a pilot.'],
+ job:['希望先解决','Task'],volume:['每批大致行数','Approximate batch size'],text:['可发给对方的文字','Your draft'],
+ local:['只会复制，不会自动发送。','Nothing is sent automatically.'],copy:['复制文字','Copy text'],
+ limits:['同一币种、按件计价，不含折扣、税费和单位换算。','One currency and one unit basis. Excludes discounts, taxes and conversions.']
+};
+let lang=location.hash==='#en'?'en':location.hash==='#zh'?'zh':/^en\b/i.test(navigator.language||'')?'en':'zh';
+let pair=true,active=null,filter=true,page=0,expanded=-1;
+let customPair=null,customSingle=null;
+const perPage=25;
+const tr=(zh,en)=>lang==='en'?en:zh;
+const str=k=>strings[k][lang==='en'?1:0];
+const intf=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+const fmt=c=>(c<0?'−':'')+intf.format(Math.floor(Math.abs(c)/100))+'.'+String(Math.abs(c)%100).padStart(2,'0');
+const money=(c,signed=false,symbol=true)=>(c<0?'−':c>0&&signed?'+':'')+(symbol?(active.currency==='CNY'?'¥':'$'):'')+fmt(Math.abs(c));
+const ink=v=>v>0?'rise':v<0?'fall':'neutral';
+const pick=(id,pressed)=>byId(id).setAttribute('aria-pressed',String(pressed));
+const promptNames=['inputA','nA','sA','inputB','nB','sB'];
+const clearFields=()=>{for(const id of promptNames)byId(id).value='';show('inputError','');byId('inputError').hidden=true;};
+function updateLanguage(){
+ document.documentElement.lang=tr('zh-CN','en');
+ document.title='DocForge · '+str('brand');
+ for(const n of document.querySelectorAll('[data-i]'))n.textContent=str(n.dataset.i);
+ show('language',tr('English','中文'));
+ const q=byId('query');
+ q.placeholder=tr('查货号或品名','SKU or name');
+ q.setAttribute('aria-label',q.placeholder);
+ byId('report').setAttribute('aria-label',tr('核对结果','Results'));
+ for(const id of ['cancelX','briefClose'])byId(id).setAttribute('aria-label',tr('关闭','Close'));
+ for(const id of ['nA','sA','nB','sB'])byId(id).placeholder=tr('选填','Optional');
+}
+function getReport(){
+ const demo=makeExamples(lang);
+ const docs=pair?(customPair||demo):[customSingle||demo[1]];
+ const latest=docs.at(-1),sample=latest.mode==='sample';
+ const practice=docs.every(r=>r.mode==='practice');
+ const mixed=docs.some(r=>r.mode==='practice')&&!practice;
+ const result={docs,latest,sample,practice,mixed,currency:latest.currency};
+ if(pair){
+   const comparison=compareQuotes(...docs,lang);
+   result.pair=comparison;
+   result.items=comparison.changes;
+ }else{
+   result.summary=summarizeQuote(latest);
+   result.items=latest.rows.map(r=>({sku:r.sku,now:r,changed:false,review:!!r.diff,delta:r.diff,status:r.diff?tr('待复核','Review'):tr('相符','Matches')}));
+ }
+ result.items.forEach((r,i)=>{r.id=i});
+ result.attention=result.items.filter(r=>r.changed||r.review).sort((x,y)=>Number(y.review)-Number(x.review)||x.id-y.id);
+ return result;
+}
+function renderHero(){
+ const a=active, n=a.latest.rows.length;
+ show('origin',a.sample?tr('虚构样例','Fictional example'):a.practice?tr('虚构练习','Practice data'):a.mixed?tr('含练习数据','Includes practice data'):tr('已粘贴数据','Pasted data'));
+ show('unit',a.currency+'   /   '+(pair?tr('共 '+a.items.length+' 个货号',a.items.length+' unique SKUs'):tr(n+' 行商品',n+' items')));
+ let left,right,net,title,summary;
+ if(pair){
+   const {sumA,sumB,delta,stats:s}=a.pair;
+   left=sumA.quoted;right=sumB.quoted;net=delta;
+   const what=tr(s.changes+' 个货号有变化',s.changes+' SKU'+(s.changes===1?'':'s')+' changed');
+   title=s.changes?(delta===0?tr('总价没变，'+what,'Same total, '+what):what):
+     s.review?tr('核对字段相同，'+s.review+' 个货号仍需复核','Same values, '+s.review+' math check'+(s.review===1?'':'s')+' flagged'):tr('两版已核对的字段相符','The checked fields match');
+   const fragments=[];
+   if(s.up||s.down){
+     if(s.up&&s.down)fragments.push(tr('行金额上调 '+money(s.up)+'，下调 '+money(-s.down)+(delta===0?'，刚好抵消':''),'Increases of '+money(s.up)+' and decreases of '+money(-s.down)+(delta===0?' cancel out':'')));
+     else fragments.push(s.up?tr('行金额合计增加 '+money(s.up),'Quoted amounts rose by '+money(s.up)):tr('行金额合计减少 '+money(-s.down),'Quoted amounts fell by '+money(-s.down)));
+   }else if(s.changes)fragments.push(tr('行金额没有净变化，仍要核对行内的改动','Check the product details even when amounts match'));
+   if(s.add||s.remove)fragments.push(tr('新增 '+s.add+' 项，移除 '+s.remove+' 项',s.add+' added, '+s.remove+' removed'));
+   if(s.review)fragments.push(tr('复算发现，'+s.review+' 个货号的数量 × 单价与行金额不符',s.review+' SKU'+(s.review===1?' has':'s have')+' a line total that does not match quantity × price'));
+   if(!fragments.length)fragments.push(tr('按货号对照的数量、单价和行金额一致。请另行确认规格、条款等信息','Quantities, prices and quoted amounts match by SKU. Check specifications and terms separately'));
+   summary=fragments.join(tr('。','. '))+tr('。','.');
+   show('labelA',tr('原版 A','Original A'));show('labelB',tr('新版 B','Revision B'));show('labelD',tr('净变化 B − A','Net change B − A'));
+ }else{
+   const s=a.summary;
+   left=s.quoted;right=s.calc;net=s.diff;
+   title=s.review?tr(n+' 行中，'+s.review+' 行金额需要复核',s.review+' of '+n+' lines to review'):tr(n+' 行金额逐项相符','All '+n+' line totals match');
+   if(s.review){
+     const top=a.attention[0].now;
+     const first=tr('货号 '+top.sku+'，原报 '+money(top.quoted)+'，按数量和单价复算为 '+money(top.calc)+'。','SKU '+top.sku+' was quoted at '+money(top.quoted)+'. Quantity × price gives '+money(top.calc)+'.');
+     summary=(s.over&&s.under)?tr('原报偏高合计 '+money(s.over)+'，偏低合计 '+money(-s.under)+'。即使差额抵消，仍请逐行核对。','Higher by '+money(s.over)+' on some lines and lower by '+money(-s.under)+' on others. Review both directions.'):first;
+   }else summary=tr('按数量和单价逐行复算，结果与已核对的行金额一致。请另行确认型号和计价单位。','Quantity × unit price matches the quoted amount on each checked line. Confirm product and unit details separately.');
+   show('labelA',tr('原报价合计','Quoted total'));show('labelB',tr('逐行复算','Recalculated'));show('labelD',tr('原报 − 复算','Quoted − calculated'));
+ }
+ show('headline',title);show('summary',summary);
+ show('amountA',money(left));show('amountB',money(right));show('amountD',money(net,true));
+ byId('amountD').classList.toggle('warn',net!==0);
+ const complete=a.docs.every(r=>r.expectedRows!==null&&r.expectedCents!==null),ignored=a.docs.reduce((s,r)=>s+r.ignored,0);
+ let note=a.sample?
+  (pair?tr('A 为模拟旧版，B 为两页样例报价。按货号匹配，点开任一行可查看来源和算式。','A is a fictional earlier version. B matches the two-page sample quote. Select a row for sources and math.'):
+    tr('两页虚构报价，含一处刻意设置的差额。点开行即可回查原页和计算过程。','This fictional two-page quote includes a deliberate difference. Open a row to trace the numbers.')):
+  (complete?tr('商品行数和行金额合计与填写的原表数据相符。请另行核对是否有漏项或重复。','Counts and subtotals match your inputs. Check for omitted or duplicate items separately.'):
+    tr('仅核对粘贴的行。未填齐原表行数与小计，无法核验完整性。','Only pasted rows were checked. Missing original counts or subtotals leave completeness unverified.'));
+ if(ignored){
+   const labels=[...new Set(a.docs.flatMap(r=>r.ignoredNames||[]))];
+   const names=labels.slice(0,4).map(v=>v.length>20?v.slice(0,18)+'…':v).join(tr('、',', '))+(labels.length>4?'…':'');
+   note+=tr(' 有 '+ignored+' 列未参与核对或导出'+(names?'，包括'+names:'')+'。',' '+ignored+' column(s) excluded from checks and export'+(names?' ('+names+')':'')+'.');
+ }
+ byId('controlsNote').classList.toggle('alertnote',!!ignored||a.mixed);
+ show('controlsNote',note);
+}
+function position(row,label){
+ let bits=[];
+ if(label)bits.push(label);
+ if(row.page)bits.push(tr('第 '+row.page+' 页','Page '+row.page));
+ if(row.line)bits.push(tr('第 '+row.line+' 行','Line '+row.line));
+ if(!active.sample||(!row.page&&!row.line))bits.push(tr('粘贴区第 '+row.row+' 行','Pasted row '+row.row));
+ return bits.join(' · ');
+}
+function rowExplanation(item,length){
+ const trEl=el('tr',null,'detail'+(item.review?' alert':''));
+ const cell=el('td'),box=el('div',null,'explanation');
+ cell.colSpan=length;
+ const proof=(r,which)=>{
+   if(!r)return;
+   const line=el('div',null,'math');
+   line.append(el('span',position(r,which),'locator'));
+   line.append(el('span',intf.format(r.qty)+' × '+money(r.unit)+' = '+money(r.calc),'identity'));
+   const quote=tr('原报 ','Quoted ')+money(r.quoted);
+   line.append(el('span',quote+(r.diff?tr('，差额 ',' · Difference ')+money(r.diff,true):tr('，相符',' · Matches')),r.diff?'review':''));
+   box.append(line);
+ };
+ if(pair){
+   if(!item.old||!item.now)box.append(el('div',item.now?tr('只在新版中出现。','Only in revision B.'):tr('只在原版中出现。','Only in original A.'),'extra'));
+   if(item.old&&item.now&&item.old.name!==item.now.name)box.append(el('div','A · '+(item.old.name||'—')+'   →   B · '+(item.now.name||'—'),'extra'));
+   proof(item.old,'A');proof(item.now,'B');
+ }else proof(item.now,'');
+ cell.append(box);trEl.append(cell);return trEl;
+}
+function dataRow(item,cols){
+ const line=el('tr',null,'data '+(pair?'pair':'single')+(item.review?' alert':''));
+ const td=el('td',null,'item'),button=el('button',null,'toggle');
+ const name=[item.now?.name||item.old?.name,item.now?.uom||item.old?.uom].filter(Boolean).join(' · ');
+ button.type='button';button.setAttribute('aria-expanded',String(item.id===expanded));
+ button.setAttribute('aria-label',tr('查看货号 ','Inspect SKU ')+item.sku);
+ button.append(el('strong',item.sku));if(name)button.append(el('small',name));
+ td.append(button);line.append(td);
+ const num=(index,key,asQty=false)=>{
+   const c=el('td',null,'val v'+index);c.dataset.title=cols[index+1];
+   const display=v=>v==null?'—':asQty?intf.format(v):money(v,false,false);
+   const old=item.old?.[key],now=item.now?.[key];
+   if(pair&&old!==now)c.append(el('span',display(old),'was'),el('span','→','arr'));
+   const changed=pair&&old!==now;
+   c.append(el(changed?'b':'span',display(now)));line.append(c);
+ };
+ num(0,'qty',true);num(1,'unit');num(2,'quoted');
+ if(!pair)num(3,'calc');
+ const d=el('td',money(item.delta,true,false),'val delta v'+(pair?3:4)+' '+ink(item.delta));d.dataset.title=cols.at(-2);line.append(d);
+ const status=el('td');
+ status.append(el('span',item.status,'tag '+(item.review?'warn':item.changed?'change':'same')));
+ line.append(status);
+ const open=item.id===expanded;line.classList.toggle('opened',open);
+ line.addEventListener('click',event=>{
+   const keyEvent=event.detail===0;
+   expanded=expanded===item.id?-1:item.id;
+   const focus=renderTable();
+   if(keyEvent)focus.get(item.id)?.focus({preventScroll:true});
+ });
+ return {line,button};
+}
+function renderTable(){
+ const a=active,cols=[tr('货号 / 品名','SKU / Item'),tr('数量','Qty'),tr('单价','Unit price'),tr('原报行额','Quoted amount')];
+ if(!pair)cols.push(tr('复算行额','Calculated'));
+ cols.push(pair?tr('行额变化','B − A'):tr('差额','Difference'),tr('核对项','Check'));
+ const head=el('tr');for(const label of cols){const cell=el('th',label);cell.scope='col';head.append(cell);}
+ byId('columns').replaceChildren(head);
+ show('attention',(pair?tr('变化及待核','Flagged'):tr('待复核','Review'))+'  '+a.attention.length);
+ show('all',tr('全部  ','All  ')+a.items.length);
+ pick('attention',filter);pick('all',!filter);
+ const key=byId('query').value.trim().toLowerCase();
+ const selected=(filter?a.attention:a.items).filter(it=>!key||[it.sku,it.old?.name,it.now?.name].some(s=>s?.toLowerCase().includes(key)));
+ const nPages=Math.ceil(selected.length/perPage);
+ page=Math.max(0,Math.min(page,nPages-1));
+ const visible=selected.slice(page*perPage,(page+1)*perPage);
+ const body=document.createDocumentFragment(),focus=new Map();
+ for(const item of visible){
+   const dom=dataRow(item,cols);body.append(dom.line);focus.set(item.id,dom.button);
+   if(item.id===expanded)body.append(rowExplanation(item,cols.length));
+ }
+ byId('rows').replaceChildren(body);
+ byId('empty').hidden=visible.length>0;
+ show('empty',key?tr('当前筛选下没有匹配项，可试试“全部”。','No matches in this view. Try All.'):tr('没有需要复核的行。','No rows to review.'));
+ byId('pages').hidden=nPages<=1;
+ show('pageNo',(page+1)+' / '+nPages);
+ byId('prev').disabled=page===0;byId('next').disabled=page+1>=nPages;
+ const message=pair?tr('箭头表示 A → B。行额变化 = 新版原报 − 原版原报。','Arrows run from A to B. Change = B quoted amount − A quoted amount.'):tr('差额 = 原报行额 − 数量 × 单价。','Difference = quoted amount − quantity × unit price.');
+ show('legend',message+tr(' 导出全部行的已识别字段。',' Excel includes recognized fields from all rows.'));
+ return focus;
+}
+function render(reset=true){
+ updateLanguage();active=getReport();
+ pick('pickSingle',!pair);pick('pickPair',pair);
+ byId('reset').hidden=!(customPair||customSingle);
+ if(reset){
+   show('status','');filter=active.attention.length>0;byId('query').value='';expanded=active.attention[0]?.id??-1;page=0;
+ }
+ renderHero();renderTable();
+ show('scope',tr('本机离线核对 · 每张表最多 500 行 · 不读取 PDF','Local only · Up to 500 rows per quote · No PDF import'));
+}
+function editSetup(){
+ clearFields();
+ const blank=active.sample;
+ const inputs=blank?[]:active.docs;
+ const head=tr('货号\t数量\t单价\t行金额','SKU\tQty\tUnit price\tAmount');
+ byId('editDialog').classList.toggle('single',!pair);
+ byId('blockB').hidden=!pair;byId('duo').classList.toggle('one',!pair);
+ show('editTitle',pair?tr('粘贴两版报价','Paste both versions'):tr('粘贴一份报价','Paste a quote'));
+ show('how',tr('在 Excel 或 WPS 中复制商品行，按下方顺序粘贴。带中英文表头可调换列序，也可加品名、单位、页码和行号。请去掉合计行。','Copy item rows from Excel in this order. With English or Chinese headers you can reorder columns and include Description, Unit of measure, Page and Line. Exclude subtotal rows.'));
+ byId('formatHint').replaceChildren(...head.split('\t').map(t=>el('b',t)));
+ byId('currency').value=blank?tr('CNY','USD'):active.currency;
+ show('labelInputA',pair?tr('A · 原版','A · Original'):tr('报价明细','Quoted items'));
+ show('labelInputB',tr('B · 新版','B · Revision'));
+ for(const [i,k] of ['A','B'].entries()){
+   const a=inputs[i],area=byId('input'+k);
+   area.placeholder=tr('在这里粘贴 4 列商品数据','Paste the four columns here')+'\n'+(i===0?'00704\t12\t18.50\t222.00':'00704\t12\t18.50\t231.00');
+   if(a){
+     area.value=a.input;
+     byId('n'+k).value=a.expectedRows??'';
+     byId('s'+k).value=a.expectedCents==null?'':fmt(a.expectedCents);
+   }
+ }
+ show('expectedHelp',(pair?tr('同一表内货号必须唯一，按大小写精确匹配，规格不同请用不同货号。','SKUs must be unique per sheet. Matching is case sensitive. Give each variant a separate SKU. '):'')+
+ tr('数量用正整数，金额最多两位小数。可照原件独立输入行数和小计以检查漏行。仅在当前页面内计算。','Use whole positive quantities and up to two decimals. Add independent counts and subtotals to check for missing rows. Data stays on this page.'));
+ byId('fill').disabled=!blank;
+ byId('editDialog').showModal();byId('inputA').focus();
+}
+function submitForm(event){
+ event.preventDefault();
+ const parse=side=>{
+   const currency=byId('currency').value;
+   const input=byId('input'+side).value;
+   try{
+    const data=readQuoteGrid(input,{currency,lang,expectedRows:byId('n'+side).value,expectedTotal:byId('s'+side).value});
+    data.input=input;
+    if(isPracticeGrid(input))data.mode='practice';
+    return data;
+   }catch(e){if(pair)e.message=(side==='A'?tr('原版 A','Original A'):tr('新版 B','Revision B'))+' · '+e.message;e.side=side;throw e;}
+ };
+ try{
+   const left=parse('A');
+   if(pair){const right=parse('B');compareQuotes(left,right,lang);customPair=[left,right];}
+   else customSingle=left;
+   byId('editDialog').close();clearFields();render();
+ }catch(e){
+   show('inputError',e.message);
+   byId('inputError').hidden=false;
+   byId('inputError').scrollIntoView({block:'nearest'});
+ }
+}
+function save(){
+ const status=byId('status');status.textContent='';
+ try {
+   const a=active;
+   const bytes=pair?makeComparisonWorkbook(a.docs[0],a.docs[1],a.pair.changes,lang):makeQuoteWorkbook(a.latest,lang);
+   const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+   const anchor=el('a'), link=URL.createObjectURL(blob);
+   anchor.href=link;anchor.download='DocForge-'+(pair?'comparison-':'check-')+(a.sample?'sample-':a.practice?'practice-':a.mixed?'mixed-':'')+a.currency+'.xlsx';
+   document.body.append(anchor);anchor.click();anchor.remove();
+   setTimeout(()=>URL.revokeObjectURL(link),5000);
+   status.textContent=tr('已生成 Excel 快照，包含所有行，不随表内编辑重算。请在浏览器下载列表中查看。','Excel snapshot prepared with all rows. Values are fixed. Check your browser downloads.');
+ }catch(e){status.textContent=tr('这次导出未完成，请减少行数重试。','Export did not finish. Try a smaller batch.');}
+}
+function brief(){
+ const jobs=tr(['对比两版报价的改价、数量和增删项','复核数量乘单价和原报行额','把同版式的文本 PDF 整理到 Excel 并逐行核对'],['compare prices, quantities, added and removed SKUs across two quotes','check quoted amounts against quantity times unit price','combine same-layout text PDFs into Excel and check line totals']);
+ const sizes=tr(['1 到 20 行','21 到 100 行','101 到 500 行','500 行以上'],['1–20 rows','21–100 rows','101–500 rows','over 500 rows']);
+ byId('job').replaceChildren(...jobs.map(t=>el('option',t)));
+ byId('volume').replaceChildren(...sizes.map(t=>el('option',t)));
+ byId('job').selectedIndex=pair?0:1;
+ byId('volume').selectedIndex=0;
+ updateBrief();byId('briefDialog').showModal();
+}
+function updateBrief(){
+ const job=byId('job').value,size=byId('volume').value;
+ byId('message').value=tr('我每批有 '+size+'，想'+job+'。可以先用虚构的表头和两行样例确认规则，再报一个小批次的价格吗？','I need to '+job+'. Each batch has '+size+'. Can we confirm the rules with sample headers and two invented rows, then agree on a price for a small pilot?');
+ show('copyStatus',str('local'));
+}
+async function copyText(){
+ const msg=byId('message');
+ try{
+   if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+   await navigator.clipboard.writeText(msg.value);show('copyStatus',tr('已复制，未发送。','Copied. Nothing sent.'));
+ }catch{
+   msg.focus();msg.select();msg.setSelectionRange(0,msg.value.length);
+   show('copyStatus',tr('文字已选中，请按 Ctrl+C 或长按复制。','Selected. Copy with Ctrl+C or long press.'));
+ }
+}
+function reset(){customPair=null;customSingle=null;clearFields();byId('query').value='';byId('message').value='';render();}
+action('language',()=>{lang=tr('en','zh');render(false);show('status','')});
+action('pickPair',()=>{if(!pair){pair=true;render();}});
+action('pickSingle',()=>{if(pair){pair=false;render();}});
+action('attention',()=>{filter=true;page=0;renderTable()});
+action('all',()=>{filter=false;page=0;renderTable()});
+action('prev',()=>{if(page>0)page--;renderTable();byId('report').scrollIntoView({block:'start'})});
+action('next',()=>{page++;renderTable();byId('report').scrollIntoView({block:'start'})});
+action('reset',reset);action('start',editSetup);action('export',save);
+action('want',brief);action('briefClose',()=>byId('briefDialog').close());action('copy',copyText);
+for(const key of ['cancel','cancelX'])action(key,()=>byId('editDialog').close());
+byId('editDialog').addEventListener('close',clearFields);
+for(const key of ['job','volume'])byId(key).addEventListener('change',updateBrief);
+byId('query').addEventListener('input',()=>{page=0;renderTable()});
+byId('edit').addEventListener('submit',submitForm);
+byId('edit').addEventListener('input',()=>{byId('inputError').hidden=true;byId('fill').disabled=promptNames.some(k=>byId(k).value.length>0)});
+action('fill',()=>{
+ byId('currency').value='USD';
+ byId('inputA').value=practiceRows(lang,pair);if(pair)byId('inputB').value=practiceRows(lang,false);
+ byId('inputError').hidden=true;byId('fill').disabled=true;
+});
+window.addEventListener('pagehide',()=>{
+ if(byId('editDialog').open)byId('editDialog').close();
+ if(byId('briefDialog').open)byId('briefDialog').close();
+ reset();
+});
+render();
+})();
+</script>
+</body>
+</html>

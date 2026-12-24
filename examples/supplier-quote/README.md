@@ -67,3 +67,13 @@ For confidential procurement records, keep the PDF private. Use a trusted local 
 With Node.js 20 or later, run `node examples/supplier-quote/verify.cjs` from a trusted checkout. It runs all three embedded JavaScript steps against the sample, incomplete inputs and a multi-file batch. It does not start an n8n server.
 
 **What would you need to check on your supplier’s layout?** [Share the column names and a fictional example](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=quote-layout.yml).
+
+## Offline quote comparison demo
+
+If you want to test the comparison idea without n8n or an API key, download the [offline quote-check demo](./quote-check-demo.html). It runs in the browser tab and accepts tab-separated rows copied from Excel or WPS. It compares two versions by SKU, flags added and removed items, checks quantity × unit price, and exports a fixed XLSX snapshot.
+
+- [Open the demo file](./quote-check-demo.html)
+- [Read the demo scope](./quote-check-demo-README.md)
+- [View the Chinese example](./quote-check-demo-zh.png) · [English example](./quote-check-demo-en.png)
+
+Use invented rows first. The demo does not import PDFs, perform OCR, infer tax or discounts, convert units, or decide whether a supplier is wrong. It supports one currency per table and up to 500 item rows.

@@ -4,7 +4,7 @@
 
 The printed totals add up. But line 13 lists **12 footrests at $18.50** and charges **$231**. The correct multiplication gives **$222**. The Excel review points back to page 2 and preserves SKU `00704`.
 
-**[View the source PDF](./examples/supplier-quote/supplier-quote.pdf)** · **[Download the Excel check](./examples/supplier-quote/quote-check.xlsx)** · **[Try it in n8n](./examples/supplier-quote/README.md)**
+**[View the source PDF](./examples/supplier-quote/supplier-quote.pdf)** · **[Download the Excel check](./examples/supplier-quote/quote-check.xlsx)** · **[Try it in n8n](./examples/supplier-quote/README.md)** · **[Try the offline quote comparison demo](./examples/supplier-quote/quote-check-demo.html)**
 
 ![Two pages combined into one sheet, with one $9 difference highlighted on line 13](./examples/supplier-quote/quote-check.png)
 
@@ -84,3 +84,4 @@ These three examples require separate services. In a new workflow import the JSO
 ## License
 
 MIT — fork, customize, and deploy freely in commercial or personal automation pipelines.
+
