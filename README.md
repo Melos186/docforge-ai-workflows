@@ -1,4 +1,18 @@
-# DocForge workflows for n8n and MCP
+# DocForge — check supplier quote math offline
+
+An offline browser demo and an n8n workflow for catching wrong line totals in supplier quotes. Paste copied spreadsheet rows, compare two versions, and export an exception list without uploading the quote or adding an API key.
+
+## Start in 60 seconds
+
+1. Open the **[offline quote comparison demo](./examples/supplier-quote/quote-check-demo.html)** in a browser.
+2. Paste tab-separated rows copied from Excel or WPS, then try the included practice data.
+3. If your layout differs, open **[Suggest a quote layout](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=quote-layout.yml)** with invented labels and numbers only.
+
+The demo runs locally in the browser. It makes no network calls and keeps supplier files and real prices on your machine.
+
+For an n8n workflow, use the **[manual supplier-quote example](./examples/supplier-quote/README.md)**. It includes extracted sample rows, so you can inspect the workflow without a key.
+
+---
 
 ## One supplier quote, 16 lines and a $9 discrepancy
 
