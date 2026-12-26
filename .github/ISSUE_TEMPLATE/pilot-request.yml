@@ -1,0 +1,56 @@
+name: Request a paid pilot
+description: Ask for a quote-checking or n8n workflow pilot using fictional or redacted data.
+title: "[Pilot] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public issue. Use fictional or redacted examples only. Do not upload supplier files, real prices, credentials, personal data, or private document links.
+  - type: input
+    id: goal
+    attributes:
+      label: What should be checked or automated?
+      description: For example, compare two supplier quote versions, flag line-total errors, or build an n8n intake workflow.
+      placeholder: "Compare revised supplier quotes and flag changed SKUs and totals"
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: What does the input look like?
+      description: Describe file types, columns, currencies, units, and SKU rules with fictional examples.
+      placeholder: "XLSX or copied TSV. Columns are SKU, description, quantity, unit price, and line total."
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What result do you need?
+      description: Mention the desired workbook, exception list, Google Sheet, n8n JSON, or other output.
+      placeholder: "A static XLSX with every line, highlighted exceptions, and a short summary"
+    validations:
+      required: true
+  - type: input
+    id: timeline
+    attributes:
+      label: Desired timeline
+      placeholder: "3–5 working days"
+  - type: input
+    id: budget
+    attributes:
+      label: Pilot budget
+      description: A rough range helps scope the first paid test.
+      placeholder: "USD 150 fixed test"
+  - type: textarea
+    id: contact
+    attributes:
+      label: How should we continue?
+      description: Leave a GitHub handle or say “reply here”. Keep personal contact details out of this public issue.
+      placeholder: "Reply here, or tag @your-handle"
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data safety
+      options:
+        - label: I will use fictional or redacted data only and will not upload credentials or confidential files.
+          required: true

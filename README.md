@@ -14,7 +14,7 @@ For an n8n workflow, use the **[manual supplier-quote example](./examples/suppli
 
 ## Try it with your layout
 
-The first five testers can get help adapting a quote layout and checking a sample workbook. Open a **[quote-layout issue](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=quote-layout.yml)** with invented or redacted columns, units, and currency rules. You can also use **[GitHub Discussions](https://github.com/Melos186/docforge-ai-workflows/discussions)** for edge cases or a small pilot request. Please keep confidential supplier files and real prices out of public posts.
+The first five testers can get help adapting a quote layout and checking a sample workbook. Open a **[quote-layout issue](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=quote-layout.yml)** with invented or redacted columns, units, and currency rules. For a scoped paid test, use the **[paid pilot request](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=pilot-request.yml)** form. You can also use **[GitHub Discussions](https://github.com/Melos186/docforge-ai-workflows/discussions)** for edge cases or a small pilot request. Please keep confidential supplier files and real prices out of public posts.
 
 ---
 
