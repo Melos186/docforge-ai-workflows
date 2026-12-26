@@ -16,6 +16,10 @@ For an n8n workflow, use the **[manual supplier-quote example](./examples/suppli
 
 The first five testers can get help adapting a quote layout and checking a sample workbook. Open a **[quote-layout issue](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=quote-layout.yml)** with invented or redacted columns, units, and currency rules. For a scoped paid test, use the **[paid pilot request](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=pilot-request.yml)** form. You can also use **[GitHub Discussions](https://github.com/Melos186/docforge-ai-workflows/discussions)** for edge cases or a small pilot request. Please keep confidential supplier files and real prices out of public posts.
 
+### Paid pilot
+
+The first paid pilot starts at **USD 150** for a bounded 48-hour test. A typical pilot covers one quote or invoice layout, deterministic line-total and SKU checks, an exception list, and either an n8n JSON export or a static XLSX review workbook. The exact scope, sample data, acceptance checks, and delivery date are agreed in the **[paid pilot request](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=pilot-request.yml)** before any private files are shared.
+
 ---
 
 ## One supplier quote, 16 lines and a $9 discrepancy
