@@ -2,6 +2,8 @@
 
 An offline browser demo and an n8n workflow for catching wrong line totals in supplier quotes. Paste copied spreadsheet rows, compare two versions, and export an exception list without uploading the quote or adding an API key.
 
+**Need this on your quote format?** [Request a paid pilot](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=pilot-request.yml) starting at **USD 150** for a bounded 48-hour test, or [try the offline demo](./examples/supplier-quote/quote-check-demo.html) first.
+
 ## Start in 60 seconds
 
 1. Open the **[offline quote comparison demo](./examples/supplier-quote/quote-check-demo.html)** in a browser.
