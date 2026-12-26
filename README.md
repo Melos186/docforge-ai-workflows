@@ -12,6 +12,10 @@ The demo runs locally in the browser. It makes no network calls and keeps suppli
 
 For an n8n workflow, use the **[manual supplier-quote example](./examples/supplier-quote/README.md)**. It includes extracted sample rows, so you can inspect the workflow without a key.
 
+## Try it with your layout
+
+The first five testers can get help adapting a quote layout and checking a sample workbook. Open a **[quote-layout issue](https://github.com/Melos186/docforge-ai-workflows/issues/new?template=quote-layout.yml)** with invented or redacted columns, units, and currency rules. You can also use **[GitHub Discussions](https://github.com/Melos186/docforge-ai-workflows/discussions)** for edge cases or a small pilot request. Please keep confidential supplier files and real prices out of public posts.
+
 ---
 
 ## One supplier quote, 16 lines and a $9 discrepancy
